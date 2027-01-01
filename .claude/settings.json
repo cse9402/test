@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "gov-docs-kr": {
+      "source": {
+        "source": "github",
+        "repo": "uscaidev/gov-docs-kr"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "gov-docs-core@gov-docs-kr": true
+  }
+}
