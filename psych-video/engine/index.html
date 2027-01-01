@@ -1,0 +1,7 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>render</title>
+<link rel="stylesheet" href="/node_modules/@fontsource/jua/index.css">
+<style>@font-face{font-family:Pretendard;font-weight:800;src:url(/node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf)}
+html,body{margin:0;background:#fff;overflow:hidden}svg{display:block}</style><div id="a"></div>
+<script type="module">import{frame}from"/engine/scenes.js";const a=document.getElementById("a");
+window.load=async tl=>{window.tl=tl;const txt=JSON.stringify(tl);await Promise.all([document.fonts.load("50px Jua",txt),document.fonts.load("800 50px Pretendard",txt)]);a.innerHTML=frame(tl,0);await document.fonts.ready};
+window.draw=t=>{a.innerHTML=frame(window.tl,t)};window.ready=1</script></html>

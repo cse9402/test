@@ -1,0 +1,11 @@
+node_modules/
+.venv
+.vb
+voice/
+out/
+__pycache__/
+*.wav
+*.m4a
+*.mp3
+*.ogg
+*.webm
