@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>겨울을 판 까마귀</title>
-<meta name="claude:search" content="한국어 더빙 애니메이션 쇼츠 「겨울을 판 까마귀」를 보는 페이지입니다. 세로 영상을 재생하고, 여덟 장면의 그림을 눌러 원하는 부분부터 볼 수 있으며, 전체 대본이 함께 실려 있습니다. 가을 숲의 주황색과 자두색으로 꾸민 우화 단편, 동화 영상 페이지입니다.">
+<meta name="claude:search" content="한국어 더빙 애니메이션 우화 「겨울을 판 까마귀」를 열 가지 그림 스타일로 보는 페이지입니다. 시네마틱 3D, 클레이, 펠트, 블록, 종이, 픽셀, 수묵화, 그림자극, 칠판, 색연필 편을 골라 재생하고, 유튜브 쇼츠에 올릴 제목과 설명 문안, 전체 대본을 볼 수 있습니다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap">
 <style>
@@ -10,50 +10,71 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
 h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
 .in{max-width:1120px;margin:auto;padding-inline:max(5vw,16px)}
-header .in{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-top:28px}
-h1{font-size:clamp(38px,7vw,64px)}
-header p{margin:12px 0 0;max-width:30em}
-video{display:block;width:100%;max-width:420px;margin:0 auto 32px;aspect-ratio:9/16;background:#1d1026;border-radius:18px}
-.crow{display:none}
-main{background:var(--low)}
-main .in{padding-block:clamp(32px,5vw,60px)}
-h2{font-size:clamp(28px,4vw,38px);margin-bottom:28px}
-ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:36px 40px}
-li{display:grid;grid-template-columns:minmax(112px,34%) minmax(0,1fr);gap:18px;align-items:start}
-button{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--acc);color:#fff6e0;font:700 14px/1.3 inherit;font-family:inherit;cursor:pointer}
-button img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-button span{display:block;padding:12px 6px}
-button:hover span{text-decoration:underline}
+header .in{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-block:28px 40px}
+h1{font-size:clamp(38px,6.4vw,60px)}
+header p{margin:12px 0 0;max-width:32em}
+video{display:block;width:100%;max-width:400px;margin:0 auto;aspect-ratio:9/16;background:#1d1026;border-radius:18px;scroll-margin-top:12px}
+h2{font-size:clamp(26px,3.6vw,34px)}
+#pick h2{font-size:24px;margin-bottom:12px}
+ul,ol{list-style:none;margin:0;padding:0}
+#pick ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px}
+button{font:inherit;cursor:pointer}
+#pick button{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--low);color:var(--ink);font-size:15px;line-height:1.3}
+#pick img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+#pick span{display:block;padding:10px 4px;min-height:44px}
+#pick button:hover span{text-decoration:underline}
+#pick button[aria-pressed=true]{background:var(--acc);color:#fff6e0;font-weight:700;box-shadow:0 0 0 4px var(--acc)}
 :focus-visible{outline:4px solid var(--ink);outline-offset:3px}
-h3{font-size:24px;margin-bottom:8px}
-li p{margin:0 0 8px;padding:2px 8px;margin-left:-8px;border-radius:8px}
-li p b{display:block;font-size:14px}
-li p.now{background:var(--acc);color:#fff6e0}
-footer{font-size:15px}footer .in{padding-block:24px 32px}footer p{margin:0;max-width:none}
-@media(min-width:640px){
- header .in{grid-template-columns:minmax(0,1fr) minmax(0,min(42%,calc(82vh*9/16)));grid-template-rows:auto 1fr;column-gap:clamp(20px,4vw,56px);padding-top:36px}
- video{grid-column:2;grid-row:1/3;max-width:none;margin:0 0 36px}
- .crow{display:block;align-self:end;justify-self:center;width:100%;max-width:560px;height:auto}
+main{background:var(--low)}
+section{padding-block:clamp(32px,5vw,56px)}section+section{border-top:2px solid light-dark(#eccfa4,#6b3450)}
+.up{display:grid;gap:28px 48px;margin-top:22px}
+.up h3,#script h3{font-size:22px}
+.copy{margin:8px 0 10px;white-space:pre-wrap;user-select:all;padding:14px 16px;border-radius:10px;background:light-dark(#fff,#35122a)}
+.act{padding:10px 18px;min-height:44px;border:0;border-radius:10px;background:var(--acc);color:#fff6e0;font-weight:700}
+.act:hover,.go:hover{text-decoration:underline}
+.up div+div{margin-top:22px}
+.up ul{margin-top:10px}.up li{padding:10px 0;border-top:1px solid light-dark(#eccfa4,#6b3450)}.up li b{display:block}
+#script ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 44px;margin-top:24px}
+#script p{margin:0 0 6px;padding:2px 8px;margin-left:-8px;border-radius:8px}
+#script p b{display:block;font-size:14px}
+#script p.now{background:var(--acc);color:#fff6e0}
+.go{margin:8px 0 12px;padding:8px 14px;min-height:40px;border:2px solid var(--acc);border-radius:10px;background:none;color:inherit;font-size:15px;font-weight:700}
+footer{font-size:15px}footer .in{padding-block:24px 32px}footer p{margin:0}
+@media(min-width:760px){
+ header .in{grid-template-columns:minmax(0,1fr) minmax(0,min(40%,calc(88vh*9/16)));grid-template-rows:auto 1fr;column-gap:clamp(24px,4vw,56px);padding-top:36px}
+ video{grid-column:2;grid-row:1/3;max-width:none}
+ #pick ul{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .up{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 }
+@media(min-width:760px) and (max-width:1000px){#pick ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body>
 <header><div class="in">
-<div><h1>겨울을 판 까마귀</h1><p>겁을 줘서 숲의 도토리를 몽땅 맡은 까마귀. 그런데 창고 열쇠는 왜 하나뿐일까요? 한국어 더빙과 자막이 들어간 60초 우화입니다.</p></div>
-<video id="film" controls playsinline preload="metadata" poster="s1.jpg" aria-label="겨울을 판 까마귀 영상, 60초. 전체 대본은 아래에 있습니다."><source src="film.mp4" type="video/mp4">이 브라우저에서는 영상을 재생할 수 없습니다. 아래 대본을 참고해 주세요.</video>
-<img class="crow" src="crow.webp" alt="" width="1100" height="1000">
+<div><h1>겨울을 판 까마귀</h1><p>겁을 줘서 숲의 도토리를 몽땅 맡은 까마귀 이야기를 열 가지 그림으로 만들었습니다. 편마다 그림과 음악이 다르고, 모두 합쳐 28분 39초입니다.</p><p id="now" role="status"><b>시네마틱 3D</b> · 2분 47초 · 남성 해설<br>털과 빛까지 입체로 만든 대표편입니다.</p></div>
+<video id="film" controls playsinline preload="metadata" poster="p-cine.jpg" src="cine.mp4" aria-label="겨울을 판 까마귀, 시네마틱 3D 편. 전체 대본은 아래에 있습니다.">이 브라우저에서는 영상을 재생할 수 없습니다. 아래 대본을 참고해 주세요.</video>
+<div id="pick"><h2>그림 스타일 고르기</h2><ul><li><button type="button" id="ep-cine" data-i="0" aria-pressed="true"><img src="p-cine.jpg" alt="" width="540" height="720" loading="lazy"><span>시네마틱 3D</span></button></li><li><button type="button" id="ep-clay" data-i="1" aria-pressed="false"><img src="p-clay.jpg" alt="" width="540" height="720" loading="lazy"><span>클레이</span></button></li><li><button type="button" id="ep-felt" data-i="2" aria-pressed="false"><img src="p-felt.jpg" alt="" width="540" height="720" loading="lazy"><span>펠트 인형</span></button></li><li><button type="button" id="ep-voxel" data-i="3" aria-pressed="false"><img src="p-voxel.jpg" alt="" width="540" height="720" loading="lazy"><span>블록 세상</span></button></li><li><button type="button" id="ep-paper" data-i="4" aria-pressed="false"><img src="p-paper.jpg" alt="" width="540" height="720" loading="lazy"><span>종이 오리기</span></button></li><li><button type="button" id="ep-pixel" data-i="5" aria-pressed="false"><img src="p-pixel.jpg" alt="" width="540" height="720" loading="lazy"><span>픽셀아트</span></button></li><li><button type="button" id="ep-ink" data-i="6" aria-pressed="false"><img src="p-ink.jpg" alt="" width="540" height="720" loading="lazy"><span>수묵화</span></button></li><li><button type="button" id="ep-shadow" data-i="7" aria-pressed="false"><img src="p-shadow.jpg" alt="" width="540" height="720" loading="lazy"><span>그림자극</span></button></li><li><button type="button" id="ep-chalk" data-i="8" aria-pressed="false"><img src="p-chalk.jpg" alt="" width="540" height="720" loading="lazy"><span>칠판 분필</span></button></li><li><button type="button" id="ep-crayon" data-i="9" aria-pressed="false"><img src="p-crayon.jpg" alt="" width="540" height="720" loading="lazy"><span>색연필 그림책</span></button></li></ul></div>
 </div></header>
-<main><div class="in"><h2>장면별로 보기</h2><ol>
-<li><button type="button" data-t="0.11" id="scene-1" aria-label="숲을 가진 까마귀, 0:00부터 재생"><img src="s1.jpg" alt="도토리 더미 위에서 날개를 펼친 까마귀. 목에 열쇠를 걸고 있다." width="540" height="960" loading="lazy"><span>0:00부터 재생</span></button><div><h3>숲을 가진 까마귀</h3><p data-a="0.25" data-b="3.42"><b>해설</b> 이 까마귀는 겨울을 팔아서, 숲을 통째로 가졌습니다.</p></div></li>
-<li><button type="button" data-t="3.73" id="scene-2" aria-label="백 년 만의 겨울, 0:03부터 재생"><img src="s2.jpg" alt="나뭇가지에서 소리치는 까마귀와 놀란 다람쥐 세 마리. 눈발이 날린다." width="540" height="960" loading="lazy"><span>0:03부터 재생</span></button><div><h3>백 년 만의 겨울</h3><p data-a="3.87" data-b="6.14"><b>해설</b> 단풍이 물들던 날, 까마귀가 외쳤습니다.</p><p data-a="6.26" data-b="10.93"><b>까마귀</b> 백 년 만의 겨울이 온다! 땅에 묻은 도토리는 전부 얼어 버릴 거야!</p><p data-a="11.23" data-b="12.64"><b>해설</b> 다람쥐들은 겁에 질렸죠.</p></div></li>
-<li><button type="button" data-t="12.75" id="scene-3" aria-label="두 배로 돌려줄게, 0:12부터 재생"><img src="s3.jpg" alt="까마귀가 나무 창고를 가리키고, 머리 위에 도토리 두 알이 떠 있다." width="540" height="960" loading="lazy"><span>0:12부터 재생</span></button><div><h3>두 배로 돌려줄게</h3><p data-a="12.89" data-b="16.85"><b>까마귀</b> 걱정 마. 내 창고에 맡기면, 봄에 두 배로 돌려줄게.</p><p data-a="17.20" data-b="20.94"><b>해설</b> 그날 밤, 숲의 모든 도토리가 까마귀의 창고로 들어갔습니다.</p></div></li>
-<li><button type="button" data-t="21.10" id="scene-4" aria-label="하나뿐인 열쇠, 0:21부터 재생"><img src="s4.jpg" alt="밤 숲에서 고슴도치가 매달린 금빛 열쇠를 올려다본다." width="540" height="960" loading="lazy"><span>0:21부터 재생</span></button><div><h3>하나뿐인 열쇠</h3><p data-a="21.24" data-b="22.97"><b>해설</b> 그때, 꼬마 고슴도치가 물었습니다.</p><p data-a="23.09" data-b="24.91"><b>고슴도치</b> 아저씨, 열쇠는 왜 하나뿐이에요?</p><p data-a="25.66" data-b="27.11"><b>해설</b> 아무도 대답하지 못했습니다.</p></div></li>
-<li><button type="button" data-t="27.42" id="scene-5" aria-label="봄까지 기다려, 0:27부터 재생"><img src="s5.jpg" alt="눈 덮인 창고 창문에서 까마귀가 열쇠를 흔들고, 아래에서 동물들이 떨고 있다." width="540" height="960" loading="lazy"><span>0:27부터 재생</span></button><div><h3>봄까지 기다려</h3><p data-a="27.56" data-b="30.19"><b>해설</b> 첫눈이 내리자, 창고 문은 굳게 닫혔습니다.</p><p data-a="30.44" data-b="32.46"><b>까마귀</b> 두 배로 받고 싶으면, 봄까지 기다려!</p></div></li>
-<li><button type="button" data-t="32.77" id="scene-6" aria-label="싹이 튼 창고, 0:32부터 재생"><img src="s6.jpg" alt="창고가 둘로 갈라지며 새싹과 도토리가 솟구치고 까마귀가 튕겨 나간다." width="540" height="960" loading="lazy"><span>0:32부터 재생</span></button><div><h3>싹이 튼 창고</h3><p data-a="32.91" data-b="35.25"><b>해설</b> 하지만 까마귀가 모르는 게 하나 있었습니다.</p><p data-a="35.55" data-b="38.87"><b>해설</b> 따뜻하고 축축한 곳에 모인 도토리는, 싹이 튼다는 것.</p><p data-a="39.22" data-b="42.63"><b>해설</b> 수천 개의 뿌리가, 창고를 안에서부터 갈라 버렸습니다!</p></div></li>
-<li><button type="button" data-t="43.74" id="scene-7" aria-label="나눠 묻은 도토리, 0:43부터 재생"><img src="s7.jpg" alt="봄 숲에서 어린 참나무 사이로 다람쥐들과 고슴도치가 환호한다." width="540" height="960" loading="lazy"><span>0:43부터 재생</span></button><div><h3>나눠 묻은 도토리</h3><p data-a="43.88" data-b="48.74"><b>해설</b> 다람쥐들은 이번엔 맡기지 않았습니다. 숲 곳곳에, 함께 나눠 묻었죠.</p><p data-a="49.14" data-b="52.69"><b>해설</b> 그리고 봄이 오자, 그 자리마다 어린 참나무가 자랐습니다.</p></div></li>
-<li><button type="button" data-t="53.15" id="scene-8" aria-label="왜 하나뿐인가요?, 0:53부터 재생"><img src="s8.jpg" alt="교훈 카드 아래 고슴도치와 다람쥐가 서 있고, 뒤에서 까마귀가 벽 없는 문 앞에 서 있다." width="540" height="960" loading="lazy"><span>0:53부터 재생</span></button><div><h3>왜 하나뿐인가요?</h3><p data-a="53.29" data-b="58.88"><b>해설</b> 누군가 겁을 주며 열쇠를 달라고 하면, 먼저 물어보세요. 열쇠는, 왜 하나뿐인가요?</p></div></li>
-</ol></div></main>
-<footer><div class="in"><p>이야기, 캐릭터, 그림, 음악은 이 영상을 위해 새로 만들었습니다. 목소리는 AI 음성(Supertonic 3)이며, 글꼴은 Jua(SIL Open Font License)입니다.</p></div></footer>
+<main>
+<section id="upload"><div class="in"><h2>유튜브에 올릴 때</h2><div class="up">
+<div><div><h3>제목 <span class="ep">(시네마틱 3D 편)</span></h3><p class="copy" id="yt-t"></p><button type="button" class="act" data-c="yt-t">제목 복사</button></div>
+<div><h3>설명 <span class="ep">(시네마틱 3D 편)</span></h3><p class="copy" id="yt-d"></p><button type="button" class="act" data-c="yt-d">설명 복사</button></div><p id="said" role="status"></p></div>
+<div><h3>올리기 전에 정할 것</h3><ul>
+<li><b>한꺼번에 올리지 않기</b>같은 이야기라서 열 편을 연달아 올리면 반복 콘텐츠로 보일 수 있습니다. 한 편씩 간격을 두고 반응을 보며 올리시길 권합니다.</li>
+<li><b>아동용 여부</b>업로드 화면에서 직접 골라야 합니다. 아이를 주 시청자로 생각하신다면 ‘아동용’에 해당하는지 유튜브 도움말을 확인해 주세요.</li>
+<li><b>AI 음성 표시</b>영상 끝과 설명 문안에 AI 음성이라고 적어 두었습니다. 지우지 않는 편이 안전합니다.</li>
+<li><b>올릴 파일</b>이 페이지의 영상은 보기용으로 줄인 것입니다. 업로드에는 따로 드린 1080×1920 파일을 써 주세요.</li>
+</ul></div></div></div></section>
+<section id="script"><div class="in"><h2>전체 대본</h2><ol><li><h3>나눠 묻는 숲</h3><button type="button" class="go" data-l="0" aria-label="나눠 묻는 숲 장면부터 재생">이 장면부터 재생</button><p data-l="0"><b>해설</b> 이 까마귀는 겨울을 팔아서, 숲을 통째로 가졌습니다.</p><p data-l="1"><b>해설</b> 하지만 마지막에 남은 건, 열쇠 하나뿐이었죠.</p><p data-l="2"><b>해설</b> 참나무 숲 다람쥐들에게는, 오래된 습관이 있었습니다.</p><p data-l="3"><b>해설</b> 가을이면 도토리를, 숲 곳곳에 조금씩 나눠 묻는 것.</p><p data-l="4"><b>할머니 다람쥐</b> 한곳에 다 두면 안 된단다. 숲은, 나눠야 숲이지.</p></li><li><h3>백 년 만의 겨울</h3><button type="button" class="go" data-l="5" aria-label="백 년 만의 겨울 장면부터 재생">이 장면부터 재생</button><p data-l="5"><b>해설</b> 그러던 어느 날, 낯선 까마귀가 날아왔습니다.</p><p data-l="6"><b>까마귀</b> 큰일 났다! 백 년 만의 겨울이 온다!</p><p data-l="7"><b>까마귀</b> 땅에 묻은 도토리는, 전부 얼어 버릴 거야!</p><p data-l="8"><b>해설</b> 사실, 하늘은 더없이 맑았습니다.</p><p data-l="9"><b>해설</b> 그래서 까마귀는, 밤마다 하얀 깃털을 몰래 뿌렸죠.</p><p data-l="10"><b>다람쥐</b> 눈이다! 벌써 눈이 와!</p><p data-l="11"><b>해설</b> 다람쥐들은 겁에 질렸습니다.</p><p data-l="12"><b>해설</b> 그게 깃털인 줄은, 아무도 몰랐습니다.</p></li><li><h3>두 배로 돌려줄게</h3><button type="button" class="go" data-l="13" aria-label="두 배로 돌려줄게 장면부터 재생">이 장면부터 재생</button><p data-l="13"><b>까마귀</b> 걱정 마. 내 창고에 맡기면, 봄에 두 배로 돌려줄게.</p><p data-l="14"><b>해설</b> 그날 밤, 숲의 모든 도토리가 까마귀의 창고로 들어갔습니다.</p><p data-l="15"><b>까마귀</b> 좋아. 하나도 남기지 말고 다 가져와.</p></li><li><h3>하나뿐인 열쇠</h3><button type="button" class="go" data-l="16" aria-label="하나뿐인 열쇠 장면부터 재생">이 장면부터 재생</button><p data-l="16"><b>해설</b> 그때, 꼬마 고슴도치가 물었습니다.</p><p data-l="17"><b>고슴도치</b> 아저씨, 열쇠는 왜 하나뿐이에요?</p><p data-l="18"><b>해설</b> 아무도 대답하지 못했습니다.</p><p data-l="19"><b>해설</b> 고슴도치는 땅에 떨어진 눈송이를 주워 봤습니다.</p><p data-l="20"><b>고슴도치</b> 이상하다? 이건 눈이 아니라, 깃털인데?</p><p data-l="21"><b>해설</b> 하지만 창고의 문은, 이미 잠긴 뒤였습니다.</p></li><li><h3>봄까지 기다려</h3><button type="button" class="go" data-l="22" aria-label="봄까지 기다려 장면부터 재생">이 장면부터 재생</button><p data-l="22"><b>해설</b> 그리고, 진짜 겨울이 왔습니다.</p><p data-l="23"><b>해설</b> 하루, 이틀, 열흘. 숲은 점점 배가 고파졌습니다.</p><p data-l="24"><b>다람쥐</b> 하나만 돌려주세요. 딱 하나만요.</p><p data-l="25"><b>까마귀</b> 두 배로 받고 싶으면, 봄까지 기다려!</p><p data-l="26"><b>해설</b> 다람쥐들은 마지막 도토리 한 알을, 여럿이 나눠 먹었습니다.</p><p data-l="27"><b>해설</b> 작았지만, 함께 먹으니 따뜻했습니다.</p></li><li><h3>싹이 튼 창고</h3><button type="button" class="go" data-l="28" aria-label="싹이 튼 창고 장면부터 재생">이 장면부터 재생</button><p data-l="28"><b>해설</b> 그 시간 까마귀는, 난로에 불을 지피고 주전자를 올렸습니다.</p><p data-l="29"><b>까마귀</b> 따뜻하다, 따뜻해. 겁만 주면, 전부 내 거라니까.</p><p data-l="30"><b>해설</b> 하지만 까마귀가 모르는 게 하나 있었습니다.</p><p data-l="31"><b>해설</b> 따뜻하고 축축한 곳에 모인 도토리는, 싹이 튼다는 것.</p><p data-l="32"><b>해설</b> 하나가 싹을 틔우자 열 개가, 이어서 천 개가 싹을 틔웠습니다.</p><p data-l="33"><b>까마귀</b> 어? 이게 무슨 소리지?</p><p data-l="34"><b>해설</b> 수천 개의 뿌리가, 창고를 안에서부터 갈라 버렸습니다!</p></li><li><h3>열 문이 없는 열쇠</h3><button type="button" class="go" data-l="35" aria-label="열 문이 없는 열쇠 장면부터 재생">이 장면부터 재생</button><p data-l="35"><b>해설</b> 까마귀는 눈밭에 떨어졌습니다. 열쇠는 있는데, 열 문이 없었죠.</p><p data-l="36"><b>까마귀</b> 내 창고. 내 도토리.</p><p data-l="37"><b>해설</b> 다람쥐들은 화를 내는 대신, 작은 삽을 건넸습니다.</p><p data-l="38"><b>할머니 다람쥐</b> 우리 함께 묻자. 이번에는, 나눠서.</p><p data-l="39"><b>까마귀</b> 왜, 나한테까지 주는 거야?</p><p data-l="40"><b>할머니 다람쥐</b> 숲은, 나눠야 숲이니까.</p></li><li><h3>모두의 숲</h3><button type="button" class="go" data-l="41" aria-label="모두의 숲 장면부터 재생">이 장면부터 재생</button><p data-l="41"><b>해설</b> 그들은 숲 곳곳에, 도토리를 함께 나눠 묻었습니다.</p><p data-l="42"><b>해설</b> 어디에 묻었는지 잊어버린 도토리도 많았죠.</p><p data-l="43"><b>해설</b> 그런데 봄이 오자, 바로 그 자리마다 어린 참나무가 자랐습니다.</p><p data-l="44"><b>고슴도치</b> 아저씨, 이 숲에는 열쇠가 없어요!</p><p data-l="45"><b>까마귀</b> 그래. 그래서, 모두의 것이구나.</p><p data-l="46"><b>해설</b> 누군가 겁을 주며 열쇠를 달라고 하면, 먼저 물어보세요. 열쇠는, 왜 하나뿐인가요?</p></li></ol></div></section>
+</main>
+<footer><div class="in"><p>이야기, 캐릭터, 그림, 음악은 이 영상을 위해 새로 만들었습니다. 목소리는 AI 음성(Supertonic 3)입니다. 글꼴은 Jua, Gaegu, 나눔손글씨 붓, Black Han Sans, Do Hyeon(SIL Open Font License)입니다. 처음 만든 1분판은 <a href="film.mp4" style="color:inherit" id="short">여기서 재생</a>할 수 있습니다.</p></div></footer>
 <script>{
-const film=document.getElementById('film'),lines=[...document.querySelectorAll('p[data-a]')];
-document.querySelectorAll('button[data-t]').forEach(b=>b.addEventListener('click',()=>{film.currentTime=+b.dataset.t;film.play().catch(()=>{});film.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}));
-film.addEventListener('timeupdate',()=>{const t=film.currentTime;lines.forEach(p=>p.classList.toggle('now',t>0&&t>=+p.dataset.a&&t<+p.dataset.b))});
+const D={"ep": [{"id": "cine", "n": "시네마틱 3D", "v": "A", "note": "털과 빛까지 입체로 만든 대표편입니다.", "len": "2분 47초 · 남성 해설", "t": "숲을 통째로 가진 까마귀, 남은 건 열쇠 하나 | 3D 우화", "d": "백 년 만의 겨울이 온다며 겁을 준 까마귀. 숲의 도토리를 몽땅 맡았지만, 마지막에 남은 건 열쇠 하나뿐이었습니다.\n\n이야기, 캐릭터, 그림, 음악은 이 영상을 위해 새로 만들었습니다.\n목소리는 AI 음성(Supertonic 3)입니다.\n\n#우화 #3D애니메이션 #단편애니메이션"}, {"id": "clay", "n": "클레이", "v": "B", "note": "점토 인형을 한 컷씩 움직인 듯한 화면입니다.", "len": "2분 57초 · 여성 해설", "t": "두 배로 돌려준다던 까마귀의 창고에 생긴 일 | 클레이 우화", "d": "봄에 두 배로 돌려줄게. 그 말을 믿고 도토리를 맡긴 다람쥐들에게 무슨 일이 생겼을까요?\n\n이야기, 캐릭터, 그림, 음악은 이 영상을 위해 새로 만들었습니다.\n목소리는 AI 음성(Supertonic 3)입니다.\n\n#우화 #클레이애니메이션 #동화"}, {"id": "felt", "n": "펠트 인형", "v": "B", "note": "보송한 양모 인형과 오르골 소리로 꾸몄습니다.", "len": "2분 57초 · 여성 해설", "t": "배고픈 겨울, 도토리 한 알을 나눠 먹은 숲 | 펠트 인형 우화", "d": "창고는 잠겼고 겨울은 깊어 갑니다. 다람쥐들은 마지막 도토리 한 알을 여럿이 나눠 먹었습니다.\n\n이야기, 캐릭터, 그림, 음악은 이 영상을 위해 새로 만들었습니다.\n목소리는 AI 음성(Supertonic 3)입니다.\n\n#우화 #인형애니메이션 #따뜻한이야기"}, {"id": "voxel", "n": "블록 세상", "v": "A", "note": "작은 상자를 쌓아 만든 입체 블록 화면입니다.", "len": "2분 47초 · 남성 해설", "t": "도토리 천 개가 창고 안에서 한꺼번에 싹트면? | 블록 우화", "d": "따뜻하고 축축한 곳에 도토리를 가득 쌓아 두면 생기는 일. 까마귀만 몰랐습니다.\n\n이야기, 캐릭터, 그림, 음악은 이 영상을 위해 새로 만들었습니다.\n목소리는 AI 음성(Supertonic 3)입니다.\n\n#우화 #복셀 #블록애니메이션"}, {"id": "paper", "n": "종이 오리기", "v": "B", "note": "색종이를 겹겹이 오려 붙인 그림입니다.", "len": "2분 57초 · 여성 해설", "t": "하늘에서 내린 건 눈이 아니었습니다 | 종이 우화", "d": "하늘은 맑은데 아침마다 쌓이는 하얀 것. 꼬마 고슴도치가 하나를 주워 들여다봤습니다.\n\n이야기, 캐릭터, 그림, 음악은 이 영상을 위해 새로 만들었습니다.\n목소리는 AI 음성(Supertonic 3)입니다.\n\n#우화 #종이공예 #그림책"}, {"id": "pixel", "n": "픽셀아트", "v": "A", "note": "옛날 오락기 같은 점 그림과 전자음입니다.", "len": "2분 47초 · 남성 해설", "t": "숲의 도토리 999개가 하룻밤에 사라졌다 | 픽셀 우화", "d": "숲 999, 창고 0. 하룻밤 만에 숫자가 뒤집혔습니다. 화면 위의 도토리 수를 지켜봐 주세요.\n\n이야기, 캐릭터, 그림, 음악은 이 영상을 위해 새로 만들었습니다.\n목소리는 AI 음성(Supertonic 3)입니다.\n\n#우화 #픽셀아트 #레트로"}, {"id": "ink", "n": "수묵화", "v": "B", "note": "먹의 농담에 붉은 목도리와 금빛 열쇠만 물들였습니다.", "len": "2분 57초 · 여성 해설", "t": "겨울을 판 까마귀, 먹으로 그린 이야기 | 수묵화 우화", "d": "먹빛 숲에 낯선 까마귀 한 마리가 날아와 앉았습니다. 목에는 금빛 열쇠가 걸려 있었지요.\n\n이야기, 캐릭터, 그림, 음악은 이 영상을 위해 새로 만들었습니다.\n목소리는 AI 음성(Supertonic 3)입니다.\n\n#우화 #수묵화 #한국화"}, {"id": "shadow", "n": "그림자극", "v": "A", "note": "등불 앞에서 펼치는 막대 인형 그림자극입니다.", "len": "2분 47초 · 남성 해설", "t": "백 년 만의 겨울이 온다? 까마귀의 거짓말 | 그림자극 우화", "d": "막이 오르면 까마귀가 소리칩니다. 큰일 났다, 백 년 만의 겨울이 온다!\n\n이야기, 캐릭터, 그림, 음악은 이 영상을 위해 새로 만들었습니다.\n목소리는 AI 음성(Supertonic 3)입니다.\n\n#우화 #그림자극 #인형극"}, {"id": "chalk", "n": "칠판 분필", "v": "A", "note": "초록 칠판에 색분필로 그린 그림입니다.", "len": "2분 47초 · 남성 해설", "t": "아저씨, 열쇠는 왜 하나뿐이에요? | 칠판 우화", "d": "모두가 줄을 서서 도토리를 맡기던 밤, 꼬마 고슴도치가 던진 질문 하나.\n\n이야기, 캐릭터, 그림, 음악은 이 영상을 위해 새로 만들었습니다.\n목소리는 AI 음성(Supertonic 3)입니다.\n\n#우화 #칠판아트 #교훈"}, {"id": "crayon", "n": "색연필 그림책", "v": "B", "note": "색연필 빗금이 살아 움직이는 그림책입니다.", "len": "2분 57초 · 여성 해설", "t": "잊어버린 도토리가 숲이 되었습니다 | 색연필 동화", "d": "어디에 묻었는지 잊어버린 도토리가 봄이 되자 어떻게 되었을까요?\n\n이야기, 캐릭터, 그림, 음악은 이 영상을 위해 새로 만들었습니다.\n목소리는 AI 음성(Supertonic 3)입니다.\n\n#동화 #색연필그림 #그림책"}], "tm": {"A": [[0.3, 3.54], [4.08, 6.79], [7.74, 11.1], [11.44, 14.99], [15.67, 19.64], [20.46, 23.05], [23.45, 26.18], [26.59, 29.18], [30.0, 31.68], [32.37, 35.57], [36.53, 38.06], [38.4, 39.81], [40.22, 42.36], [43.04, 47.06], [47.74, 51.32], [51.8, 54.42], [55.24, 56.97], [57.24, 59.11], [60.2, 61.71], [62.66, 65.52], [65.93, 68.31], [69.0, 71.34], [72.57, 73.88], [74.42, 77.61], [78.43, 80.5], [80.97, 83.2], [84.02, 88.31], [88.85, 91.01], [91.96, 95.83], [96.31, 99.72], [100.54, 102.85], [103.39, 106.78], [107.46, 111.82], [112.5, 114.04], [114.72, 118.09], [121.08, 125.18], [125.72, 127.04], [128.0, 131.24], [131.72, 134.4], [135.01, 136.39], [136.93, 138.59], [139.68, 143.05], [143.87, 145.99], [147.21, 151.01], [152.64, 154.86], [155.4, 157.47], [158.7, 164.41]], "B": [[0.3, 3.9], [4.3, 7.62], [8.32, 12.52], [12.77, 16.88], [17.38, 21.48], [22.09, 25.4], [25.7, 28.67], [28.97, 31.51], [32.11, 34.38], [34.88, 38.66], [39.36, 40.87], [41.12, 42.96], [43.26, 46.02], [46.52, 50.77], [51.27, 55.6], [55.95, 58.39], [58.99, 61.15], [61.35, 63.17], [63.97, 65.79], [66.49, 69.85], [70.15, 72.65], [73.15, 76.14], [77.04, 79.01], [79.41, 83.55], [84.15, 86.11], [86.47, 88.55], [89.15, 94.12], [94.52, 97.24], [97.94, 102.75], [103.1, 106.72], [107.32, 109.97], [110.37, 114.42], [114.92, 119.7], [120.2, 121.71], [122.21, 126.47], [128.66, 133.64], [134.04, 135.3], [136.0, 139.88], [140.23, 143.16], [143.61, 145.11], [145.51, 147.26], [148.06, 152.02], [152.62, 155.37], [156.27, 160.94], [162.14, 164.28], [164.68, 166.77], [167.67, 174.19]]}},$=i=>document.getElementById(i),film=$('film'),now=$('now'),ln=[...document.querySelectorAll('#script p[data-l]')],calm=matchMedia('(prefers-reduced-motion:reduce)');let cur=0;
+const play=()=>{film.play().catch(()=>{});film.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'})};
+const text=e=>{$('yt-t').textContent=e.t;$('yt-d').textContent=e.d;document.querySelectorAll('.ep').forEach(s=>s.textContent=`(${e.n} 편)`)};text(D.ep[0]);
+const pick=(i,go)=>{const e=D.ep[i];cur=i;document.querySelectorAll('#pick button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));film.poster=`p-${e.id}.jpg`;film.src=e.id+'.mp4';film.setAttribute('aria-label',`겨울을 판 까마귀, ${e.n} 편. 전체 대본은 아래에 있습니다.`);const b=document.createElement('b');b.textContent=e.n;now.replaceChildren(b,' · '+e.len,document.createElement('br'),e.note);text(e);$('said').textContent='';if(go)play()};
+document.querySelectorAll('#pick button').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.i,1)));
+const at=t=>{const f=()=>{film.currentTime=t};film.readyState?f():film.addEventListener('loadedmetadata',f,{once:true})};
+document.querySelectorAll('.go').forEach(b=>b.addEventListener('click',()=>{if(cur<0)pick(0);at(Math.max(0,D.tm[D.ep[cur].v][+b.dataset.l][0]-.15));play()}));
+$('short').addEventListener('click',e=>{e.preventDefault();cur=-1;film.poster='s1.jpg';film.src='film.mp4';film.setAttribute('aria-label','겨울을 판 까마귀, 처음 만든 1분판');now.textContent='처음 만든 1분판';document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',false));play()});
+film.addEventListener('timeupdate',()=>{const t=film.currentTime,m=cur<0?[]:D.tm[D.ep[cur].v];ln.forEach((p,i)=>p.classList.toggle('now',!!m[i]&&t>0&&t>=m[i][0]&&t<m[i][1]))});
+document.querySelectorAll('.act').forEach(b=>b.addEventListener('click',async()=>{const p=$(b.dataset.c);let ok=false;try{await navigator.clipboard.writeText(p.textContent);ok=true}catch{}if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch{}}$('said').textContent=ok?'복사했습니다.':'글을 선택해 두었습니다. 길게 누르거나 Ctrl+C로 복사해 주세요.'}));
 }</script></body></html>
