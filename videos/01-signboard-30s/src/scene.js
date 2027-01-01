@@ -106,7 +106,8 @@ document.querySelectorAll('#photo #doorText').forEach(n=>n.removeAttribute('id')
 
 /* 글자 */
 $('#heads').innerHTML=C.heads.map((h,i)=>`<div class="head" id="h${i}" style="${h.size?`font-size:${h.size}px;`:''}${h.end?'top:200px;':''}">${h.no?`<span class="no">${h.no}</span>`:''}<span>${h.html}</span></div>`).join('')+`<div class="note">${C.note}</div>`;
-$('#caps').innerHTML=C.caps.map((c,i)=>`<div class="cap" id="c${i}">${c.text}</div>`).join('');
+const hasContact=!!(C.dept&&C.tel), caps=hasContact?C.caps:[...C.caps,{...C.lastVoice,to:C.duration+.1}];
+$('#caps').innerHTML=caps.map((c,i)=>`<div class="cap" id="c${i}">${c.text}</div>`).join('');
 $('#end .d').textContent='문의  '+C.dept; $('#end .t').textContent=C.tel;
 
 const W=id=>document.getElementById(id);
@@ -210,8 +211,8 @@ window.render = (t, cover=false) => {
   /* 제목과 자막 */
   C.heads.forEach((h,i)=>{ const e=W('h'+i), v=t>=h.from&&t<h.to, k=i===0?1:p(t,h.from,.3); op(e,v?1:0); e.style.transform=`translateY(${mix(26,0,k)}px)`; });
   op($('.note'),t>=26.3&&!cover?1:0);
-  C.caps.forEach((c,i)=>op(W('c'+i),t>=c.from&&t<c.to?1:0));
-  op($('#end'),t>=26.45?1:0);
+  caps.forEach((c,i)=>op(W('c'+i),t>=c.from&&t<c.to?1:0));
+  op($('#end'),hasContact&&t>=26.45?1:0);
 };
 const q=new URLSearchParams(location.search);
 if(q.has('t')) render(+q.get('t')); else if(q.has('cover')) render(1,true);
