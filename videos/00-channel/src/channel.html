@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><title>채널 이미지</title>
+<style>
+@font-face{font-family:Pretendard;src:url(../../02-notice-40s/src/PretendardVariable.woff2);font-weight:45 920}
+*{margin:0;box-sizing:border-box}body{font-family:Pretendard,sans-serif}
+#profile{position:absolute;left:0;top:0;width:800px;height:800px;background:#1D4E89}
+#banner{position:absolute;left:0;top:900px;width:2560px;height:1440px;background:#E9EFF4;overflow:hidden}
+#art{position:absolute;inset:0}
+#safe{position:absolute;left:662px;top:551px;width:1236px;height:338px;display:flex;align-items:center;justify-content:center;gap:52px}
+#name{font-weight:850;font-size:148px;line-height:1.1;letter-spacing:-.035em;color:#14202B;white-space:nowrap}
+#line{font-weight:600;font-size:52px;line-height:1.3;letter-spacing:-.02em;color:#33414E;margin-top:14px;white-space:nowrap}
+</style>
+<svg id="profile" viewBox="0 0 800 800" role="img" aria-label="확인 표시가 든 말풍선">
+  <path d="M222 190h356a62 62 0 0 1 62 62v226a62 62 0 0 1-62 62H418L292 642V540h-70a62 62 0 0 1-62-62V252a62 62 0 0 1 62-62z" fill="#fff"/>
+  <path d="M290 366l80 80 146-158" fill="none" stroke="#B45309" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div id="banner">
+  <svg id="art" viewBox="0 0 2560 1440" aria-hidden="true">
+    <rect y="980" width="2560" height="460" fill="#C2CDD8"/>
+    <!-- 왼쪽: 안내문 -->
+    <g transform="translate(150 560)">
+      <rect width="350" height="470" rx="18" fill="#fff"/><rect x="40" y="46" width="190" height="30" rx="8" fill="#14202B"/>
+      <g fill="#C2CDD8"><rect x="40" y="116" width="270" height="18" rx="9"/><rect x="40" y="158" width="230" height="18" rx="9"/><rect x="40" y="284" width="270" height="18" rx="9"/><rect x="40" y="326" width="200" height="18" rx="9"/></g>
+      <rect x="40" y="206" width="150" height="40" rx="8" fill="#B45309"/><rect x="204" y="217" width="106" height="18" rx="9" fill="#C2CDD8"/>
+      <rect x="40" y="384" width="120" height="46" rx="10" fill="#1D4E89"/>
+    </g>
+    <!-- 오른쪽: 간판 자리 -->
+    <g transform="translate(2040 520)">
+      <rect width="400" height="460" fill="#fff"/><rect width="400" height="26" fill="#33414E"/>
+      <rect x="40" y="66" width="320" height="104" rx="10" fill="#F7FAFC" stroke="#B45309" stroke-width="8" stroke-dasharray="22 16"/>
+      <rect x="40" y="210" width="196" height="210" rx="6" fill="#D6E4F2"/><rect x="264" y="210" width="96" height="250" rx="6" fill="#1D4E89"/><circle cx="342" cy="340" r="8" fill="#fff"/>
+    </g>
+  </svg>
+  <div id="safe">
+    <svg width="236" height="236" viewBox="130 160 540 512" aria-hidden="true"><path d="M222 190h356a62 62 0 0 1 62 62v226a62 62 0 0 1-62 62H418L292 642V540h-70a62 62 0 0 1-62-62V252a62 62 0 0 1 62-62z" fill="#1D4E89"/><path d="M290 366l80 80 146-158" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><div id="name"></div><div id="line"></div></div>
+  </div>
+</div>
+<script src="channel.js"></script><script>document.getElementById('name').textContent=CHANNEL.name;document.getElementById('line').textContent=CHANNEL.line</script></html>
