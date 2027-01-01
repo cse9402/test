@@ -1,0 +1,11 @@
+# 목소리와 결과물은 저장소(공개)에 올리지 않는다
+voice/
+out/
+.venv
+models/
+__pycache__/
+*.m4a
+*.mp3
+*.wav
+*.mp4
+*.mov
