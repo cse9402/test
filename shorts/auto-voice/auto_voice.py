@@ -61,6 +61,7 @@ class Voice:
         """읽힌 뒤 다시 받아써서, 대본과 가장 잘 맞는 녹음을 고른다"""
         from scipy.signal import resample_poly,butter,sosfilt
         ref=norm(text); best=None; sp=v[1]
+        if len(ref)<12: tries*=2                                  # 짧은 외침은 잘못 읽히기 쉬워 더 여러 번 읽힌다
         for k in range(tries):
             g=s.so.GenerationConfig(); g.sid=v[0]; g.num_steps=14; g.speed=sp*(1-.02*(k%3)); g.extra={'lang':'ko'}; a=s.t.generate(text,g)
             y=resample_poly(np.array(a.samples),int(SR/100),int(round(a.sample_rate*v[2]/100)))
