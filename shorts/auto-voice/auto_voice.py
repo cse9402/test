@@ -91,11 +91,14 @@ def tone(y):
 def ffmpeg(y,af):
     with tempfile.NamedTemporaryFile(suffix='.wav') as t:
         import soundfile as sf; sf.write(t.name,y,SR); return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',t.name,'-af',af,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
-def fit(y,W,old):
+def fit(y,W,old,split=True):
     """이미 만든 영상에 맞추기: 쉼표로 나눈 마디마다 원래 자막이 뜨는 시각에 맞춰 빠르기를 조절한다"""
-    words=[w for w,_ in W]; cut=[0]+[i+1 for i,w in enumerate(words[:-1]) if re.search(r'[,.!?]$',w)]; n=len(y); e=np.convolve(np.abs(y),np.ones(960)/960,'same'); at=[0]
+    words=[w for w,_ in W]; cut=[0]
+    for i,w in enumerate(words[:-1]):                             # 세 글자 이하 짧은 마디는 낱말이 잘리지 않게 다음 마디와 붙인다
+        if split and re.search(r'[,.!?]$',w) and len(norm(''.join(words[cut[-1]:i+1])))>3 and len(norm(''.join(words[i+1:])))>3: cut.append(i+1)
+    n=len(y); e=np.convolve(np.abs(y),np.ones(960)/960,'same'); at=[0]
     for i in cut[1:]:
-        c=int(W[i][1]*SR); a,b=max(at[-1]+4800,c-16000),min(n-4800,c+4800); at.append(a+int(np.argmin(e[a:b])) if b>a else c)
+        c=int(W[i][1]*SR); a,b=max(at[-1]+4800,c-8600),min(n-4800,c+2400); at.append(a+int(np.argmin(e[a:b])) if b>a else c)
     at.append(n); ow=[t for _,t in old['words']]; st=[ow[i] for i in cut]+[old['dur']]; room=int((old['dur']+old['gap']*.8)*SR); out=np.zeros(room+SR); pos=0
     for j in range(len(cut)):
         g=y[at[j]:at[j+1]]; D=st[j+1]-st[j]; k=float(np.clip(len(g)/SR/D,.84,1.28))
@@ -119,8 +122,11 @@ def make(j):
         else:
             u=([v[0],v[1]*(1.04 if l is not None and i<1 else .97 if i==len(S['lines'])-1 else 1),v[2]],'') if n else (CFG['characters'][l['who']][:3],CFG['characters'][l['who']][3])
             r,y,W=V.say(l['text'],*u,want=old[l['id']]['dur'] if old else None); over=0
-            if old: y,over=fit(y,W,old[l['id']])
-            r2=difflib.SequenceMatcher(None,norm(l['text']),V.hear(y)[0],autojunk=False).ratio(); sf.write(p,y,SR); log.append((l['id'],round(r2,2),round(over,2)))
+            ok=lambda q:difflib.SequenceMatcher(None,norm(l['text']),V.hear(q)[0],autojunk=False).ratio(); r2=r
+            if old:
+                raw=y; y,over=fit(raw,W,old[l['id']]); r2=ok(y)
+                if r2<r-.02: z,o2=fit(raw,W,old[l['id']],False); y,over,r2=max((y,over,r2),(z,o2,ok(z)),key=lambda q:q[2])   # 맞추다 발음이 나빠지면 자르지 않는다
+            sf.write(p,y,SR); log.append((l['id'],round(r2,2),round(over,2)))
         if old: l=old[l['id']]
         else:
             y=y if y is not None else sf.read(p)[0]; l.update(gap=round(l['gap']*(c['pause'] if n else 1),2),dur=round(len(y)/SR,3),words=W,env=[round(min(1,float(np.sqrt((y[k:k+1600]**2).mean()))/.16),2) for k in range(0,len(y),1600)]); l['start']=round(t,3); t+=l['dur']+l['gap']
