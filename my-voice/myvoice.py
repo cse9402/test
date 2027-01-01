@@ -69,7 +69,7 @@ def trim(w):
 def speak(a):
     V = VOICE / a.name
     if not (V / "ref.wav").exists(): sys.exit(f"'{a.name}' 목소리가 없습니다. 먼저 register로 녹음 파일을 등록하세요.")
-    R = script.read(Path(a.script).read_text())
+    skip = []; R = script.read(Path(a.script).read_text(), skip)
     if not R: sys.exit("읽을 문장을 찾지 못했습니다.")
     D = [l.split("=", 1) for l in (ROOT / "발음.txt").read_text().splitlines() if "=" in l and not l.startswith("#")]
     for r in R:
@@ -109,9 +109,9 @@ def speak(a):
     for r, w in zip(R, Y): i = int(r["start"] * SR); y[i:i + len(w)] += w
     raw = out / ".전체.wav"; sf.write(raw, y, SR); ff("-i", raw, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", 48000, "-b:a", "192k", out / "해설.mp3"); raw.unlink()
     (out / "자막.srt").write_text(srt(R)); bad = [f"{n}번 {r['text']}\n   들린 말: {K[r['key']]['heard']}" for n, r in enumerate(R, 1) if K[r["key"]]["score"] < .9]
-    (out / "확인.txt").write_text("\n".join([f"문장 {len(R)}개, 길이 {int(t // 60)}분 {int(t % 60)}초", "", "[직접 들어 볼 문장]", *(bad or ["없음"]), "", "[시각이 밀린 구간]", *(late or ["없음"]), "", "[문장 번호]", *(f"{n}. {int(r['start'] // 60)}:{int(r['start'] % 60):02d} {r['text']}" for n, r in enumerate(R, 1))]))
+    (out / "확인.txt").write_text("\n".join([f"문장 {len(R)}개, 길이 {int(t // 60)}분 {int(t % 60)}초", "", "[직접 들어 볼 문장]", *(bad or ["없음"]), "", "[시각이 밀린 구간]", *(late or ["없음"]), "", "[대본에 있지만 읽지 않은 줄]", *(skip or ["없음"]), "", "[문장 번호]", *(f"{n}. {int(r['start'] // 60)}:{int(r['start'] % 60):02d} {r['text']}" for n, r in enumerate(R, 1))]))
     if a.video: dub(a, out, t)
-    print(f"완성: {out}\n새로 만든 문장 {made}개, 길이 {int(t // 60)}분 {int(t % 60)}초, 직접 들어 볼 문장 {len(bad)}개"); [print(x) for x in late]
+    print(f"완성: {out}\n새로 만든 문장 {made}개, 길이 {int(t // 60)}분 {int(t % 60)}초, 직접 들어 볼 문장 {len(bad)}개, 읽지 않은 줄 {len(skip)}개"); [print(x) for x in late]
 
 def srt(R, most=34):
     f = lambda t: f"{int(t // 3600):02d}:{int(t // 60 % 60):02d}:{int(t % 60):02d},{int(t % 1 * 1000):03d}"; out = []
