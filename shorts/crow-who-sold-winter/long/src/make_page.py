@@ -11,7 +11,7 @@ CR='이야기, 캐릭터, 그림, 음악은 이 영상을 위해 새로 만들�
 J=json.dumps(dict(ep=[dict(id=e['id'],n=e['name'],v=e['voice'],note=e['note'],len=f'{m(T[e["voice"]]["total"])} · {VO[e["voice"]]}',t=e['title'],d=f'{e["desc"]}\n\n{CR}\n\n{e["tags"]}') for e in E],tm={v:[[round(l['start'],2),round(l['start']+l['dur'],2)] for l in T[v]['lines']] for v in 'AB'}),ensure_ascii=False).replace('<','\\u003c')
 e0=E[0]
 H=f'''<!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><title>겨울을 판 까마귀</title>
+<html lang="ko"><head><meta charset="utf-8"><title>겨울을 판 까마귀: 열 가지 스타일</title>
 <meta name="claude:search" content="한국어 더빙 애니메이션 우화 「겨울을 판 까마귀」를 열 가지 그림 스타일로 보는 페이지입니다. 시네마틱 3D, 클레이, 펠트, 블록, 종이, 픽셀, 수묵화, 그림자극, 칠판, 색연필 편을 골라 재생하고, 유튜브 쇼츠에 올릴 제목과 설명 문안, 전체 대본을 볼 수 있습니다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap">
@@ -91,4 +91,4 @@ film.addEventListener('timeupdate',()=>{{const t=film.currentTime,m=cur<0?[]:D.t
 document.querySelectorAll('.act').forEach(b=>b.addEventListener('click',async()=>{{const p=$(b.dataset.c);let ok=false;try{{await navigator.clipboard.writeText(p.textContent);ok=true}}catch{{}}if(!ok){{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);try{{ok=document.execCommand('copy')}}catch{{}}}}$('said').textContent=ok?'복사했습니다.':'글을 선택해 두었습니다. 길게 누르거나 Ctrl+C로 복사해 주세요.'}}));
 }}</script></body></html>
 '''
-open(P+'/web/index.html','w').write(H); print('총 길이',m(tot),'| 제목 글자 수',[len(e['title']) for e in E])
+open(P+'/web10/index.html','w').write(H); print('총 길이',m(tot),'| 제목 글자 수',[len(e['title']) for e in E])
