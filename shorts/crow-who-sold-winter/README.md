@@ -6,6 +6,7 @@
 | 파일 | 내용 |
 |---|---|
 | `crow-who-sold-winter.mp4` | 완성 영상 (한국어 더빙·자막 포함) |
+| `web/` | 영상을 보는 웹페이지 (장면별 재생, 전체 대본) |
 | `src/script.json` | 대본 (문장, 화자, 문장 사이 간격) |
 | `src/tts_generate.py`, `src/tts_post.py` | 한국어 음성 생성, 발음 대조, 자막 시각 계산 |
 | `src/rig.js`, `src/scenes.js` | 캐릭터·배경 그림, 장면 연출 |
