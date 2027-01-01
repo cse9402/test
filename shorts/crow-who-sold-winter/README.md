@@ -33,6 +33,7 @@
 | `long/src/render.js` | 화면을 영상 조각으로 저장 (`three` 0.170 필요) |
 | `long/src/episodes.json`, `make_page.py` | 업로드용 제목·설명, 웹페이지 만들기 |
 | `long/src/own_voice.py` | 직접 녹음한 해설을 문장별로 찾아 영상 길이에 맞추기 (녹음 파일은 저장소에 올리지 않음) |
+| `long/src/voice_jobs.py` | 10편의 목소리를 자동으로 고르는 작업표 만들기 (`shorts/auto-voice` 사용) |
 | `long/src/finish.sh` | 영상 조각과 소리를 합쳐 업로드용·웹용 파일 만들기 |
 | `web10/` | 10편을 골라 보는 웹페이지 (영상 파일은 용량 때문에 제외) |
 
