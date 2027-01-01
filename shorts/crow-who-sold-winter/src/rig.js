@@ -16,13 +16,13 @@ const poly=pts=>{const p=new Path2D();pts.forEach((a,i)=>i?p.lineTo(...a):p.move
 function paint(p,c,o={}){g.fillStyle=c;g.fill(p);if(o.flat)return;const w=o.w||22;g.save();g.clip(p);g.lineJoin='round';
   g.translate(-w*.35,-w*.45);g.strokeStyle=o.lo||'rgba(25,8,45,.24)';g.lineWidth=w;g.stroke(p);
   g.translate(w*.62,w*.8);g.strokeStyle=o.hi||'rgba(255,238,200,.17)';g.lineWidth=w*.55;g.stroke(p);g.restore()}
-const line=(p,c,w,a=1)=>{g.save();g.globalAlpha*=a;g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke(p);g.restore()};
+let line=(p,c,w,a=1)=>{g.save();g.globalAlpha*=a;g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke(p);g.restore()};
 const at=(x,y,s,f,r=0,sy=s)=>{g.save();g.translate(x,y);g.rotate(r);g.scale(s,Math.abs(sy));f();g.restore()};
 const cam=(z,cx=540,cy=960,r=0)=>{g.translate(W/2,H/2);g.scale(z,z);g.rotate(r);g.translate(-cx,-cy)};
-const grad=(y0,y1,...c)=>{const q=g.createLinearGradient(0,y0,0,y1);c.forEach((k,i)=>q.addColorStop(i/(c.length-1),k));return q};
-const glow=(x,y,r,c,a=1)=>{g.save();g.globalAlpha*=a;const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,c.length>7?c:c+'00');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r);g.restore()};
-const shade=(c,a,mode='multiply')=>{g.save();g.globalCompositeOperation=mode;g.globalAlpha=a;g.fillStyle=c;g.fillRect(-2000,-2000,6000,6000);g.restore()};
-const ground=(x,y,rx,a=.28)=>{g.save();g.globalAlpha*=a;g.fillStyle='#160a26';g.beginPath();g.ellipse(x,y,rx,rx*.17,0,0,TAU);g.fill();g.restore()};
+let grad=(y0,y1,...c)=>{const q=g.createLinearGradient(0,y0,0,y1);c.forEach((k,i)=>q.addColorStop(i/(c.length-1),k));return q};
+let glow=(x,y,r,c,a=1)=>{g.save();g.globalAlpha*=a;const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,c.length>7?c:c+'00');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r);g.restore()};
+let shade=(c,a,mode='multiply')=>{g.save();g.globalCompositeOperation=mode;g.globalAlpha=a;g.fillStyle=c;g.fillRect(-2000,-2000,6000,6000);g.restore()};
+let ground=(x,y,rx,a=.28)=>{g.save();g.globalAlpha*=a;g.fillStyle='#160a26';g.beginPath();g.ellipse(x,y,rx,rx*.17,0,0,TAU);g.fill();g.restore()};
 const cache={};
 function layer(key,w,h,f){if(!cache[key]){const c=document.createElement('canvas');c.width=w;c.height=h;const o=g;g=c.getContext('2d');f();g=o;cache[key]=c}return cache[key]}
 
@@ -101,7 +101,7 @@ function squirrel(o={}){const{x=540,y=1200,s=1,flip=1,t=0,v=0,look=[0,0],mood='c
    else if(mood=='sad')line(smooth([[-17,20],[0,12],[17,20]],false),'#4a2024',6);
    else line(smooth([[-18,8],[-8,16],[0,8],[8,16],[18,8]],false),'#4a2024',6);
   },rot+wob(t,sd)*.025);
-  if(arm=='hold'){acorn(0,-98,1.05,0,sd);arms()}if(arm=='cheek')arms();
+  if(arm=='hold'){if(!o.noAc)acorn(0,-98,1.05,0,sd);arms()}if(arm=='cheek')arms();
  },0,s)}
 
 /* 고슴도치 (발이 원점, 키 약 320) */

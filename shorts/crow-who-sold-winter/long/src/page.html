@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>겨울을 판 까마귀 – 3분판 렌더러</title>
+<script type="importmap">{"imports":{"three":"/three/three.module.min.js"}}</script><style>body{margin:0;background:#000}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="/src/rig.js"></script><script src="common.js"></script>
+<script>window.boot=(async()=>{const s=new URLSearchParams(location.search).get('s');await loadFonts();if(['cine','clay','felt','voxel'].includes(s))await import('./shots3d.js');else for(const f of['scenes2d.js','skins2d.js']){await new Promise((r,x)=>{const e=document.createElement('script');e.src=f;e.onload=r;e.onerror=x;document.body.append(e)})}})()</script></body></html>
