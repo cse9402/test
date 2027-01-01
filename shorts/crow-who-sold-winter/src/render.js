@@ -1,0 +1,14 @@
+// 사용법: node render.js sheet <출력.jpg폴더> t1,t2,...   |   node render.js video <출력.mp4> [fps] [동시작업수]
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn,execFileSync}=require('child_process');
+const root=path.resolve(__dirname,'..'),[,,mode,out,a3,a4]=process.argv,tm=JSON.parse(fs.readFileSync(__dirname+'/timing.json'));
+(async()=>{const types={'.html':'text/html','.js':'text/javascript','.woff2':'font/woff2'};
+ const srv=http.createServer((q,r)=>{const f=path.join(root,path.normalize(decodeURIComponent(q.url.split('?')[0])));if(!f.startsWith(root)||!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0,'127.0.0.1');await new Promise(r=>srv.on('listening',r));
+ const open=async()=>{const b=await chromium.launch();const p=await b.newPage();p.on('pageerror',e=>{console.error('PAGE',e.message);process.exitCode=1});await p.goto(`http://127.0.0.1:${srv.address().port}/src/index.html`);
+  await p.evaluate(async tm=>{await document.fonts.load('80px Jua','겨울Z?!,.“”');init(document.getElementById('c').getContext('2d',{willReadFrequently:true}),tm)},tm);return[b,p]};
+ const shot=(p,t,q)=>p.evaluate(([t,q])=>{render(t);return document.getElementById('c').toDataURL('image/jpeg',q).slice(23)},[t,q]).then(s=>Buffer.from(s,'base64'));
+ if(mode=='sheet'){const[b,p]=await open();fs.mkdirSync(out,{recursive:true});for(const t of a3.split(',').map(Number)){const s=Date.now();fs.writeFileSync(`${out}/f${t.toFixed(2).padStart(6,'0')}.jpg`,await shot(p,t,.9));if(process.env.V)console.log(t,Date.now()-s,'ms')}await b.close()}
+ else{const fps=+(a3||30),n=+(a4||4),N=Math.round(tm.total*fps),parts=[];await Promise.all([...Array(n)].map(async(_,w)=>{const[b,p]=await open(),f=`${out}.part${w}.mp4`;parts[w]=f;const x0=Math.floor(N*w/n),x1=Math.floor(N*(w+1)/n);
+   const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-c:v','mjpeg','-r',fps,'-i','-','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-vf','scale=in_range=full:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',f],{stdio:['pipe','inherit','inherit']});
+   for(let i=x0;i<x1;i++){if(!ff.stdin.write(await shot(p,i/fps,.94)))await new Promise(r=>ff.stdin.once('drain',r));if(!w&&i%90==0)console.log('~',Math.round(100*i/(x1-x0))+'%')}ff.stdin.end();await new Promise(r=>ff.on('close',r));await b.close()}));
+  fs.writeFileSync(out+'.txt',parts.map(f=>`file '${path.resolve(f)}'`).join('\n'));execFileSync('ffmpeg',['-y','-v','error','-f','concat','-safe','0','-i',out+'.txt','-c','copy',out]);parts.forEach(f=>fs.unlinkSync(f));fs.unlinkSync(out+'.txt');console.log('frames',N)}
+ srv.close()})();
