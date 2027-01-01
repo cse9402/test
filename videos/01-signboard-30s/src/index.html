@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>30초 민원 ① 이 간판, 허가?</title>
+<style>
+@font-face{font-family:"Pretendard";src:url("PretendardVariable.woff2") format("woff2");font-weight:45 920}
+:root{--ink:#1F2933;--navy:#1D4E89;--amber:#B45309;--gray:#5B6770;--night:#14202B;--sky:#E9EFF4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:"Pretendard",sans-serif;color:var(--ink);word-break:keep-all}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--sky)}
+svg{position:absolute;left:0;top:0}
+svg text{font-family:"Pretendard",sans-serif}
+#top{position:absolute;left:0;top:0;width:1080px;height:450px;background:#fff}
+#panel{position:absolute;left:0;top:1340px;width:1080px;height:580px;background:var(--night)}
+.head{position:absolute;left:80px;top:232px;height:170px;display:flex;align-items:center;gap:28px;white-space:nowrap;font-weight:800;font-size:114px;letter-spacing:-.035em;line-height:1}
+.head .no{width:116px;height:116px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:76px;letter-spacing:0;flex:none}
+.key{display:inline-block;background:var(--amber);color:#fff;line-height:1;padding:.11em .17em .13em;border-radius:.1em;margin-right:.03em}
+.cap{position:absolute;left:80px;top:1368px;width:880px;color:#fff;font-weight:600;font-size:66px;line-height:1.28;letter-spacing:-.025em;white-space:pre-line}
+#phone{position:absolute;left:120px;top:250px;width:830px;height:1300px;border-radius:84px;background:var(--night);padding:22px}
+#phone .scr{width:100%;height:100%;border-radius:64px;background:#F3F6F9;overflow:hidden;position:relative}
+#phone .bar{height:132px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 48px;font-size:46px;font-weight:700}
+#phone .bar span{font-size:36px;font-weight:600;color:var(--gray)}
+.b{position:absolute;font-size:62px;line-height:1.3;font-weight:600;letter-spacing:-.025em;padding:34px 44px;white-space:pre-line}
+#q{right:40px;top:184px;width:566px;height:230px;background:var(--navy);color:#fff;border-radius:48px 48px 12px 48px}
+#a{left:40px;top:466px;width:566px;height:230px;background:#fff;color:var(--ink);border-radius:48px 48px 48px 12px;transform-origin:0 100%}
+#dots{left:40px;top:466px;width:210px;height:112px;background:#fff;border-radius:48px 48px 48px 12px;position:absolute;display:flex;gap:18px;align-items:center;justify-content:center}
+#dots i{width:22px;height:22px;border-radius:50%;background:#9AA7B3}
+.pill{position:absolute;top:738px;height:118px;width:220px;border-radius:30px;background:#fff;border:5px solid var(--navy);color:var(--navy);font-size:58px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:-.02em}
+#end{position:absolute;left:80px;top:1366px;color:#fff;letter-spacing:-.02em}
+#end .d{white-space:pre;font-size:52px;font-weight:600;line-height:1.3}
+#end .t{font-size:88px;font-weight:800;line-height:1.16;letter-spacing:0}
+.note{position:absolute;left:82px;top:384px;font-size:36px;font-weight:500;color:var(--gray);letter-spacing:-.01em}
+body.cover #panel,body.cover .cap,body.cover #phone,body.cover #end,body.cover .note,body.cover .head{display:none!important}
+#coverText{display:none}
+body.cover #top{height:955px}
+body.cover #coverText{display:block;position:absolute;left:84px;top:292px;font-weight:900;font-size:248px;line-height:1.2;letter-spacing:-.045em}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="world" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
+  <div id="top"></div>
+  <div id="heads"></div>
+  <div id="phone"><div class="scr">
+    <div class="bar">AI 상담<span>예시 화면</span></div>
+    <div class="b" id="q"></div><div id="dots"><i></i><i></i><i></i></div>
+    <div class="b" id="a">먼저 세 가지를
+확인하십시오.</div>
+    <div class="pill" style="left:40px">크기</div><div class="pill" style="left:283px">위치</div><div class="pill" style="left:526px">종류</div>
+  </div></div>
+  <svg id="photo" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
+  <div id="panel"></div>
+  <div id="caps"></div>
+  <div id="end"><div class="d"></div><div class="t"></div></div>
+  <div id="coverText">이 크기면<br><span class="key">허가</span>?</div>
+</div>
+<script src="content.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
