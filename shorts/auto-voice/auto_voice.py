@@ -61,6 +61,7 @@ class Voice:
         """읽힌 뒤 다시 받아써서, 대본과 가장 잘 맞는 녹음을 고른다"""
         from scipy.signal import resample_poly,butter,sosfilt
         ref=norm(text); best=None; sp=v[1]
+        if len(ref)<12: tries*=2                                  # 짧은 외침은 잘못 읽히기 쉬워 더 여러 번 읽힌다
         for k in range(tries):
             g=s.so.GenerationConfig(); g.sid=v[0]; g.num_steps=14; g.speed=sp*(1-.02*(k%3)); g.extra={'lang':'ko'}; a=s.t.generate(text,g)
             y=resample_poly(np.array(a.samples),int(SR/100),int(round(a.sample_rate*v[2]/100)))
@@ -169,7 +170,7 @@ def learn(path):
 if __name__=='__main__':
     a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); q=a.add_subparsers(dest='cmd',required=True)
     for c in('plan','make'):
-        p=q.add_parser(c); p.add_argument('--script',required=True,help='대본 JSON'); p.add_argument('--title',required=True); p.add_argument('--desc',default=''); p.add_argument('--style',default=''); p.add_argument('--concept',help='직접 고를 때')
+        p=q.add_parser(c); p.add_argument('--script',required=True,help='대본 JSON'); p.add_argument('--title',required=True); p.add_argument('--desc',default=''); p.add_argument('--style',default=''); p.add_argument('--sid',type=int,help='해설 목소리 번호를 고정한다(시리즈 통일용)'); p.add_argument('--concept',help='직접 고를 때')
         if c=='make': [p.add_argument('--'+k) for k in('name','video','web','timing','voices','score','music')]; p.add_argument('--out',required=True)
     p=q.add_parser('batch'); p.add_argument('jobs'); p.add_argument('--only'); p.add_argument('--workers',type=int,default=max(1,(os.cpu_count() or 2)//2)); p.add_argument('--dry',action='store_true')
     p=q.add_parser('learn'); p.add_argument('csv'); A=a.parse_args()
@@ -179,6 +180,8 @@ if __name__=='__main__':
     for j in J:
         S=json.load(open(j['script'])); j['rank']=choose(j['title'],j.get('desc',''),S,j.get('style',''),recent); 
         if j.get('concept'): j['rank']=[r for r in j['rank'] if r['id']==j['concept']] or sys.exit(f"없는 콘셉트: {j['concept']}")
+        if j.get('sid') is not None:                              # 그 번호를 쓰는 콘셉트만 남기고 목소리를 고정
+            j['rank']=[{**r,'voices':[v for v in r['voices'] if v[0]==j['sid']]} for r in j['rank'] if any(v[0]==j['sid'] for v in r['voices'])] or sys.exit(f"{j['sid']}번 목소리를 쓰는 콘셉트가 없습니다")
         recent.append(j['rank'][0]['id']); w=warn(j['title'],j.get('desc',''),S)
         if A.cmd=='plan' or getattr(A,'dry',False): print(f"[{j['name']}] "+' > '.join(f"{r['name']} {r['score']} ({', '.join(r['why'])})" for r in j['rank'][:3]))
         if w: print(f"  주의: {' / '.join(w)} 주제로 보입니다. AI 목소리를 전문가처럼 쓰면 유튜브 수익 창출에서 제외될 수 있어 본인 목소리를 권합니다.")

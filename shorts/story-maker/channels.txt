@@ -1,0 +1,11 @@
+# trend.py가 살펴볼 채널. 한 줄에 하나(@핸들 또는 주소). 주제가 가깝고 시청자가 겹치는 곳으로 바꿔 가며 쓴다.
+https://www.youtube.com/channel/UC7-PyZbi_QIthI3WFtopzLw   # 대한민국 경찰청
+https://www.youtube.com/channel/UCuJz-PXNMdWQr6TNM4htENw   # 금융위원회
+https://www.youtube.com/channel/UC0N5aKMEb-zyc47nxmMWwMw   # 보이스 피싱 (금융사기 예방)
+https://www.youtube.com/channel/UCviOOwtg0UbtPYOxHp-WXNA   # 사기 연구소
+https://www.youtube.com/channel/UCCd-ARGN-daCquL7YQJAnbQ   # 뚜비동화
+https://www.youtube.com/channel/UCqHnBJcVRVGqwHJm4L506-w   # Twistop
+https://www.youtube.com/channel/UCxiJ5bbcAz28LtGiRn4bE-w   # 모지와친구들
+https://www.youtube.com/channel/UCtAdAd8ccMoK_jh0QG0feEw   # AI World Stories
+https://www.youtube.com/channel/UCw_ifUtl4xthKOzB_g2nhlw   # 여행자의 발걸음
+https://www.youtube.com/channel/UCtyPhzbbJSaIiTRmBFPaNLw   # KoKoAI
