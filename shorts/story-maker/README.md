@@ -58,3 +58,11 @@ node render.js stories/moon.json <작업폴더>/moon/timing.json sheet <폴더> 
 ```
 
 자막이 얼굴이나 소품을 가리면 그 장면에 `"cap": 세로 위치`(기본 약 1390, 화면 높이 1920)를 넣습니다.
+
+## 잘된 편 찾기
+
+```bash
+python3 trend.py --file channels.txt
+```
+
+비슷한 채널의 최근 쇼츠 가운데 그 채널 평소 조회의 3배가 넘은 편을 표로 보여 줍니다. 공개된 조회수만 읽고 영상은 내려받지 않습니다. 살펴볼 채널은 `channels.txt`에 적습니다.

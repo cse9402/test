@@ -51,6 +51,18 @@ def check(s):
         if not y.get(f): e.append(f'업로드 정보 "{f}"가 비었습니다')
     if len(y.get('title',''))>30: w.append(f'제목이 {len(y["title"])}자입니다. 30자 이하를 권합니다')
     if 'AI 음성' not in y.get('desc',''): w.append('설명에 AI 음성 안내가 없습니다')
+    t=s['lines'][0]['text']
+    if len(t)>40: w.append(f'첫 문장이 {len(t)}자입니다. 40자 이하를 권합니다')
+    if sum(bool(re.search('그런데|근데|하지만',l['text'])) for l in s['lines'])<2: w.append('이야기가 뒤집히는 말(그런데·하지만)이 두 번이 안 됩니다')
+    for x in s['scenes']:
+        if x.get('cap',1400)>1480: w.append(f'{x["at"]}: 자막이 {x["cap"]}에 있어 휴대폰의 제목·버튼에 가릴 수 있습니다. 1480 이하를 권합니다')
+    f=f'{WORK}/{s["id"]}/timing.json'
+    if os.path.exists(f):
+        tm=json.load(open(f)); L={l['id']:l for l in tm['lines']}
+        if all(i in L for i in ids):
+            if L[ids[0]]['dur']>4: w.append(f'첫 문장을 읽는 데 {L[ids[0]]["dur"]:.1f}초 걸립니다. 4초 이하를 권합니다')
+            c=[0]+[L[k]['start'] for k in at[1:]]+[tm['total']]
+            w+=[f'{k}: 한 장면이 {c[i+1]-c[i]:.1f}초 이어집니다. 8초 안에 바꾸길 권합니다' for i,k in enumerate(at) if c[i+1]-c[i]>8]
     return e,w
 
 def dub(id,s,d):
