@@ -15,6 +15,7 @@ def norm(s):
     """비교용 글자: '열 건'과 '10건', '엑셀'과 'Excel'처럼 적는 법만 다른 말을 같게 본다."""
     s = re.sub(r"(?<![가-힣])(" + "|".join(sorted(NUM, key=len, reverse=True)) + r")\s?(?=(개|건|명|가지|장|번|줄|시|달|쪽|단계|문장)(?![가-힣]*습니다))", lambda m: str(NUM[m[1]]), s.replace("%", "퍼센트").replace("Excel", "엑셀"))
     return re.sub(r"[^가-힣0-9a-zA-Z]", "", s).lower()
+digits = lambda s: re.findall(r"\d+", norm(s))
 like = lambda a, b: difflib.SequenceMatcher(None, norm(a), norm(b), autojunk=False).ratio()
 def ff(*a): subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *map(str, a)], check=True)
 def length(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True, check=True).stdout)
@@ -94,6 +95,7 @@ def speak(a):
         for i in range(3):   # 대본과 다르게 들리면 두 번까지 다시 만든다
             for (n, r), w in zip(left, mouth.say([r["say"] for _, r in left], 1000 + base + i)):
                 w = trim(w); h = ear.hear(w); pace = len(norm(r["say"])) / (len(w) / SR); q = max(like(h, r["say"]), like(h, r["text"])) - (.3 if not 2.5 < pace < 11 else 0)
+                if digits(h) not in (digits(r["text"]), digits(r["say"])): q = min(q, .85)   # 숫자가 다르게 들리면 반드시 다시 만든다
                 if n not in best or q > best[n][0]: best[n] = (q, w, h)
             left = [x for x in left if best[x[0]][0] < .9]
             if not left: break
