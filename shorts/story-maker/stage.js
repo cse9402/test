@@ -1,6 +1,6 @@
 // 이야기 파일(stories/*.json)의 장면 설명을 읽어 3D 화면으로 만든다. 캐릭터·숲·조명은 1편의 엔진을 그대로 쓴다.
 import {scene,cam,mood,light,fx,hideAll,store,interior,draw,makeCrow,makeSquirrel,makeHedgehog,sculpt,C,E,CV,PT,VC,mat,mesh,grp,bit,inst,keyGeo,acornGeo,hgt,P,V3,T,CINE,SE} from '/crow-who-sold-winter/long/src/e3d.js';
-let A={},PR={},sky;
+let A={},PR={},sky,FLAT=false;
 /* ---- 움직이는 값 ----
  숫자·글자는 그대로, {"k":[[0,a],[1,b]]}는 장면 비율, {"s":[[초,a],...]}는 장면 시작 뒤 초, {"w":["대사",낱말],"a":,"b":,"d":초}는 낱말에 맞춰 a→b, {"sin":[폭,빠르기,기준]}은 흔들림 */
 const EZ={lin:x=>x,sm,eio,eo,back},mixv=(a,b,k)=>Array.isArray(a)?a.map((v,i)=>mixv(v,b[i],k)):typeof a=='number'&&typeof b=='number'?lerp(a,b,k):k<.5?a:b;
@@ -36,11 +36,23 @@ const MK={
  stump:()=>mesh(sculpt([C([0,-.5,0],[0,.02,0],.8,.66,'#7a5240',.1),E([0,.3,0],[.68,.12,.6],'#dcb27a',.04),C([.5,-.1,.3],[1.0,-.2,.5],.2,.08,'#7a5240',.2),C([-.5,-.1,.3],[-1.0,-.2,.5],.2,.08,'#7a5240',.2)],.06,{clip:(x,y,z)=>y-.34}),VC({grain:[6,1,6],amp:.3}),scene),
  branch:()=>mesh(sculpt([C([-4.6,-.5,-.6],[-1.4,0,0],.34,.24,'#7a4a38',.2),C([-1.4,0,0],[2.2,-.05,.05],.24,.12,'#7a4a38',.2),C([.9,0,0],[1.9,.65,-.2],.1,.04,'#7a4a38',.1),E([1.95,.75,-.2],[.35,.25,.3],'#e2671d',.1),E([2.3,.0,.05],[.32,.26,.3],'#f0a12e',.1)],.07),VC({grain:[1.2,6,6],amp:.3,tint:.2}),scene),
  shade:()=>{const g=grp(scene),m=new T.MeshBasicMaterial({color:'#2a1830',transparent:true,opacity:.6,depthWrite:false,side:T.DoubleSide}),s=new T.Shape();const pts=[[0,-.62],[.34,-.3],[.42,.08],[.5,.2],[.4,.42],[.08,.52],[.05,.74],[-.05,.74],[-.08,.52],[-.4,.42],[-.5,.2],[-.42,.08],[-.34,-.3]];new T.CatmullRomCurve3(pts.map(p=>V3(...p,0)),true).getPoints(60).forEach((v,i)=>i?s.lineTo(v.x,v.y):s.moveTo(v.x,v.y));const q=new T.Mesh(new T.ShapeGeometry(s).rotateX(-Math.PI/2),m);q.position.y=.05;q.renderOrder=2;g.add(q);g.tick=o=>m.opacity=.62*(o.a??1);return g},
- quill:()=>{const g=grp(scene);mesh(sculpt([C([0,0,0],[.1,.5,0],.02,.03,'#d8934a',.01),C([.1,.45,0],[.3,1.25,0],.05,.14,'#2b2b60',.05)],.03),VC(),g);return g}
+ quill:()=>{const g=grp(scene);mesh(sculpt([C([0,0,0],[.1,.5,0],.02,.03,'#d8934a',.01),C([.1,.45,0],[.3,1.25,0],.05,.14,'#2b2b60',.05)],.03),VC(),g);return g},
+ // 집 안쪽 문: open 0~1로 열린다. 열리면 밤하늘이 보인다
+ door:o=>{const g=grp(scene),W=o.w||2.3,Hd=o.h||3.5,arch=(w,h,p)=>{const s=p?new T.Path():new T.Shape(),r=w/2;s.moveTo(-r,0);s.lineTo(-r,h-r);s.absarc(0,h-r,r,Math.PI,0,true);s.lineTo(r,0);s.lineTo(-r,0);return s};
+  const fo=arch(W+.56,Hd+.28);fo.holes.push(arch(W,Hd,1));mesh(new T.ExtrudeGeometry(fo,{depth:.34,bevelEnabled:false}).translate(0,0,-.17),wood('#5a3423'),g);
+  const ng=new T.ShapeGeometry(arch(W,Hd)),a=ng.attributes;for(let i=0;i<a.position.count;i++)a.uv.setXY(i,a.position.getX(i)/W+.5,a.position.getY(i)/Hd);
+  const nt=paper(512,768,(x,w,h)=>{const q=x.createLinearGradient(0,0,0,h);q.addColorStop(0,'#0c1430');q.addColorStop(.7,'#26335f');q.addColorStop(1,'#3c4a78');x.fillStyle=q;x.fillRect(0,0,w,h);for(let i=0;i<60;i++){x.fillStyle=`rgba(255,250,220,${.4+rnd(i)*.6})`;x.beginPath();x.arc(rnd(i*3)*w,rnd(i*7)*h*.7,1+rnd(i*5)*2.2,0,TAU);x.fill()}x.fillStyle='#fff6d8';x.beginPath();x.arc(w*.72,h*.2,34,0,TAU);x.fill()});
+  const nm=new T.Mesh(ng,new T.MeshBasicMaterial({map:nt,fog:false}));nm.position.z=-.1;g.add(nm);
+  const hin=grp(g,-W/2,0,0),ir=mat('#4b4658',{metal:.6,rough:.45});mesh(new T.ExtrudeGeometry(arch(W-.05,Hd-.03),{depth:.13,bevelEnabled:false}).translate(W/2,0,-.02),mat('#a5683c',{grain:[5,.6,5],amp:.34,tint:.26}),hin);
+  for(const y of[.75,2.25])mesh(new T.BoxGeometry(W-.12,.16,.05),ir,hin,W/2,y,.13);for(const x of[-.55,0,.55])mesh(new T.BoxGeometry(.03,Hd-1.25,.02),mat('#6e4026'),hin,W/2+x,(Hd-1.25)/2+.05,.118);mesh(bit(.11,.11,.11,12),mat('#f0b429',{metal:.7,rough:.3}),hin,W-.32,1.55,.2);
+  g.tick=o=>{hin.rotation.y=-(o.open||0)*1.75};return g},
+ // 까마귀 변장 소품(할머니 목도리와 안경). "on":"crow"로 붙이면 까마귀 몸에 맞는다
+ shawl:()=>mesh(sculpt([CV([[0,1.62,.6],[.54,1.72,.32],[.58,1.77,-.24],[0,1.8,-.52],[-.58,1.77,-.24],[-.54,1.72,.32],[0,1.62,.6]],[.17,.2,.2,.2,.2,.2,.17],'#7b4aa0'),C([.12,1.6,.64],[.26,1.12,.74],.12,.06,'#9a63c2')],.055),VC({rough:.85,grain:[24,24,24]}),scene),
+ specs:()=>{const g=grp(scene),m=mat('#caa23c',{metal:.8,rough:.3});for(const q of[-1,1])mesh(new T.TorusGeometry(.235,.03,8,28),m,g,q*.275,2.19,.6).rotation.y=q*.25;mesh(new T.CylinderGeometry(.024,.024,.2,6).rotateZ(Math.PI/2),m,g,0,2.27,.66);return g}
 };
 const nkey={home:['v'],sign:['text','w','h','bg','fg','post','ph'],leafdoc:['names','back','bs'],pile:['n','r','h']};
 function props(S,c){const cnt={};for(const d of S.props||[]){const base=d.p+JSON.stringify((nkey[d.p]||[]).map(k=>d[k]??0)),i=cnt[base]=(cnt[base]||0)+1,g=PR[base+i]||=MK[d.p](d),o=R(d,c),sh=o.show===undefined?1:+o.show;if(sh<=.01){g.visible=false;continue}g.visible=true;
- const s=(o.s||1)*sh;let x=o.x||0,z=o.z||0,y=(o.abs?0:hgt(x,z))+(o.y||0);if(o.on){const a=A[o.on].g;a.updateMatrixWorld();const v=V3(...(o.off||[0,0,0])).applyMatrix4(a.matrixWorld);g.position.copy(v);g.rotation.set(o.rx||0,(o.ry||0)+a.rotation.y,o.rz||0);g.scale.setScalar(s*(o.keep?1:a.scale.x))}else{g.position.set(x,y,z);g.rotation.set(o.rx||0,o.ry||0,o.rz||0);g.scale.setScalar(s)}if(o.shake)g.position.x+=Math.sin(c.t*60)*.05*o.shake;g.tick&&g.tick(o,c.t)}}
+ const s=(o.s||1)*sh;let x=o.x||0,z=o.z||0,y=(o.abs||FLAT?0:hgt(x,z))+(o.y||0);if(o.on){const a=A[o.on].g;a.updateMatrixWorld();const v=V3(...(o.off||[0,0,0])).applyMatrix4(a.matrixWorld);g.position.copy(v);g.rotation.set(o.rx||0,(o.ry||0)+a.rotation.y,o.rz||0);g.scale.setScalar(s*(o.keep?1:a.scale.x))}else{g.position.set(x,y,z);g.rotation.set(o.rx||0,o.ry||0,o.rz||0);g.scale.setScalar(s)}if(o.shake)g.position.x+=Math.sin(c.t*60)*.05*o.shake;g.tick&&g.tick(o,c.t)}}
 /* ---- 공기: 낙엽, 눈, 반딧불, 먼지 ---- */
 const LC=['#f0a12e','#dd6420','#b93a2b','#f2c544'],PC=['#ffd0de','#ffffff','#ffb3cb','#ffe7a8'];
 const fly=()=>PR.fly||=inst(bit(.045,.045,.045,8),new T.MeshBasicMaterial({color:new T.Color(1.9,1.7,.7)}),26,scene);
@@ -51,11 +63,12 @@ function air(S,c){const t=c.t;for(const a of[].concat(S.air||[]).map(x=>typeof x
  if(o.f=='dust'){const p=fx.puff(),D=o.at;for(let i=0;i<p.n;i++){const d=D[i%D.length],u=(t*1.6+rnd(i*3))%1;if(!d||o.on===0){p.hide(i);continue}p.put(i,d[0]-(d[2]||0)*u*1.3+(rnd(i)-.5)*.5,.25+u*.7,d[1]-.2+(rnd(i*5)-.5)*.4,0,0,0,(.4+u*1.3)*(1-u))}p.visible=true;p.instanceMatrix.needsUpdate=true}
  if(o.f=='spill'){const p=fx.acorns(),t0=when(o.w),q=t-t0;for(let i=0;i<p.n;i++){const d=q-rnd(i)*(o.d||1.6);if(i>=(o.n||150)||d<0){p.hide(i);continue}const a=(rnd(i*3)-.5)*(o.spread||1.9),v=2.2+rnd(i*5)*3.2,x0=o.x||0,y0=o.y||1.3,z0=o.z||0,tf=.45+rnd(i*7)*.25,k=Math.min(d,tf+.5),x=x0+Math.sin(a)*v*k*.8,z=z0+Math.cos(a)*v*k*.9,gr=hgt(x,z)+.17,y=d<tf?lerp(y0,gr,(d/tf)**2)+Math.sin(d/tf*Math.PI)*.5:gr+Math.abs(Math.sin((d-tf)*9))*.25*Math.exp(-(d-tf)*4);p.put(i,x,y,z,k*9+i,i,k*7,1.05)}p.visible=true;p.instanceMatrix.needsUpdate=true}}}
 /* ---- 등장인물 ---- */
-function cast(S,c){for(const d of S.cast||[]){const o=R(d,c),a=A[o.who],v=speaking(c.t,o.who),x=o.x||0,z=o.z||0;const q={...o,t:c.t*(o.slow||1),x,z,y:(o.abs?0:hgt(x,z))+(o.y||0),step:o.walk?c.t*o.walk+(o.ph||0):null};if(o.open===undefined&&v!==null&&!o.mute)q.open=v*.95;if(o.who!='crow'&&o.who!='kid')a.noAc=!o.acorn;if(o.who=='crow'&&q.key===undefined)q.key=S.key||SJ.keyProp||false;a.pose(q)}}
+function cast(S,c){for(const d of S.cast||[]){const o=R(d,c),a=A[o.who],v=speaking(c.t,o.who),x=o.x||0,z=o.z||0;const q={...o,t:c.t*(o.slow||1),x,z,y:(o.abs||FLAT?0:hgt(x,z))+(o.y||0),step:o.walk?c.t*o.walk+(o.ph||0):null};if(o.open===undefined&&v!==null&&!o.mute)q.open=v*.95;if(o.who!='crow'&&o.who!='kid')a.noAc=!o.acorn;if(o.who=='crow'&&q.key===undefined)q.key=S.key||SJ.keyProp||false;a.pose(q)}}
 window.init=(c,sj,tm)=>{g=c;setup(sj,tm);A={crow:makeCrow(),kid:makeHedgehog(),gran:makeSquirrel(4,true)};[0,1,2,3,4].forEach(i=>A['sq'+i]=makeSquirrel(i));sky=scene.children.find(m=>m.material?.uniforms?.mo);if(sj.scenes.some(s=>s.store))store();
  for(const[S]of SC)for(const q of['cast','props'])for(const d of S[q]||[])if(q=='cast'?!A[d.who]:!MK[d.p])throw Error(`장면 ${S.at}: 모르는 ${q=='cast'?'등장인물 '+d.who:'소품 '+d.p}`)};
 window.render=t=>{const[S,a0,b]=sceneAt(t),a=Math.max(0,a0),c={t,u:Math.max(0,t-a),d:b-a};c.p=clamp(c.u/c.d);hideAll(Object.values(A));for(const k in PR)if(PR[k].isObject3D)PR[k].visible=false;
  const n=S.set||'fall';mood(n,R(S.sun||{},c));P.vig=1;if(S.sat)P.sat=S.sat;if(S.sky){const u=sky.material.uniforms,k=R(S.sky,c);if(k.dir)u.sd.value.set(...k.dir).normalize();if('moon'in k)u.mo.value=k.moon;if('stars'in k)u.st.value=k.stars}
+ FLAT=n=='inside';if(FLAT){const r=R(S.room||{},c),I=interior();I.set(c.t,{heap:false,...r});if(r.win)I.pane.color.set(r.win)}
  if(S.store)store().set({t:c.t,...R(S.store,c)});if(S.lamp){const l=R(S.lamp,c);light(l[0],l[1],l[2],l[3],l[4])}
  const m=R(S.cam||{},c),p=[...(m.p||[0,2.6,12])],L=m.a||[0,1.7,0],q=m.shake||0;p[0]+=Math.sin(c.t*53)*.06*q;p[1]+=Math.cos(c.t*47)*.06*q;cam(p,L,m.fov||30,m.roll||0,m.ap??.8);
  cast(S,c);props(S,c);air(S,c);const cv=draw(c.t);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(cv,0,0,W,H);overlay(t,S)};

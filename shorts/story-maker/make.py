@@ -13,7 +13,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); AV=os.path.join(HERE,'..','auto
 WORK=os.environ.get('WORK',os.path.expanduser('~/.cache/story-maker/work')); OUT=os.environ.get('OUT',os.path.expanduser('~/story-maker-out'))
 Q=os.path.join(HERE,'queue.json'); COL='-colorspace bt709 -color_primaries bt709 -color_trc bt709'.split()
 SETS='fall clear night winter spring inside'.split(); WHO='crow kid gran sq0 sq1 sq2 sq3 sq4'.split()
-PROPS='bucket home sign leafdoc pile acorn bigkey sack stump branch shade quill'.split(); BGM='sly warm cold lazy spring tense none'.split()
+PROPS='bucket home sign leafdoc pile acorn bigkey sack stump branch shade quill door shawl specs'.split(); BGM='sly warm cold lazy spring tense none'.split()
 SFX='caw chime pop bell boom whoosh plop drip write flap knock splash whisper creak whistle giggle spill cricket birds steps wind'.split()
 def run(c,**k):
     r=sp.run(c,capture_output=True,text=True,**k)

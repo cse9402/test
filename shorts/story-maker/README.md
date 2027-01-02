@@ -34,12 +34,15 @@ $PY make.py --plan 2027-01-05 --days 화,금 --time 19:00   # 올릴 날짜 배�
  "air":["fly"],"tags":[{"text":"도토리 100알!","w":["pitch",2],"y":470}],"sfx":[["caw",0.1,0.8]]}
 ```
 
-- 배경 `set`: fall(가을) clear(맑음) night winter spring inside(창고 안) / 음악 `bgm`: sly warm cold lazy spring tense none(쓰지 않으면 앞 장면 음악을 이어 감)
+- 배경 `set`: fall(가을) clear(맑음) night winter spring inside(나무 속 방) / 음악 `bgm`: sly warm cold lazy spring tense none(쓰지 않으면 앞 장면 음악을 이어 감)
 - 카메라: 한 명 확대는 거리 약 7, 여러 명은 약 12. 세로 화면이라 좌우 폭이 좁음(거리 12에서 x는 -1.7~1.7)
 - 움직임 값: `{"k":[[0,시작],[1,끝]]}` 장면 비율 / `{"s":[[초,값],…]}` / `{"w":["대사",낱말번호],"a":전,"b":후,"d":초}` 그 낱말에서 바뀜 / `{"sin":[폭,빠르기,기준]}`
 - 배우 crow kid gran sq0~sq4: `x z y ry s walk look head lid open mood armp acorn`, 까마귀는 `wings fwd tilt brow sw(땀)`
 - 팔 `armp`: down hold up over cheek beg give point / 표정 `mood`: calm scare happy sad, 고슴도치는 ask happy sad
-- 소품: bucket home sign leafdoc pile acorn bigkey sack stump branch shade quill. 들고 있게 하려면 `"on":"sq0","off":[x,y,z]`
+- 소품: bucket home sign leafdoc pile acorn bigkey sack stump branch shade quill door shawl specs. 들고 있게 하려면 `"on":"sq0","off":[x,y,z]`
+- 집 안 장면: `"set":"inside"`에 `"room":{"stoveAt":[x,z,돌림],"boil":true,"win":"창 색","heap":true}`. 바닥이 평평해 인물 높이는 자동으로 맞는다. `door`는 `open` 0~1로 열린다(5편 `stories/voice.json` 참고)
+- 까마귀 변장: `shawl`(보라 목도리)과 `specs`(안경)를 `"on":"crow"`로 붙인다. 붙인 장면에서는 까마귀의 `head`, `rx`, `rz`를 쓰지 않는다
+- 남의 목소리 흉내: 대사에 `"who":"gran","as":"crow"`처럼 쓰면 할머니 목소리에 까마귀 입이 움직인다
 - 공기 효과: leaf petal snow fly(반딧불) dust spill(도토리 쏟아짐)
 - 효과음: caw chime pop bell boom whoosh plop drip write flap knock splash whisper creak whistle giggle spill cricket birds steps wind
 
