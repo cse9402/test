@@ -10,7 +10,11 @@ import numpy as np, soundfile as sf
 import script
 os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")   # 내려받은 모델만 쓴다. 목소리를 밖으로 보내지 않는다
 ROOT = Path(__file__).resolve().parent; VOICE = ROOT / "voice"; MODELS = ROOT / "models"; SR = 24000
-norm = lambda s: re.sub(r"[^가-힣0-9a-zA-Z]", "", s.replace("%", "퍼센트")).lower()
+NUM = dict(한=1, 두=2, 세=3, 네=4, 다섯=5, 여섯=6, 일곱=7, 여덟=8, 아홉=9, 열=10, 백=100, 이백=200, 삼백=300)
+def norm(s):
+    """비교용 글자: '열 건'과 '10건', '엑셀'과 'Excel'처럼 적는 법만 다른 말을 같게 본다."""
+    s = re.sub(r"(?<![가-힣])(" + "|".join(sorted(NUM, key=len, reverse=True)) + r")\s?(?=(개|건|명|가지|장|번|줄|시|달|쪽|단계|문장)(?![가-힣]*습니다))", lambda m: str(NUM[m[1]]), s.replace("%", "퍼센트").replace("Excel", "엑셀"))
+    return re.sub(r"[^가-힣0-9a-zA-Z]", "", s).lower()
 like = lambda a, b: difflib.SequenceMatcher(None, norm(a), norm(b), autojunk=False).ratio()
 def ff(*a): subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *map(str, a)], check=True)
 def length(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True, check=True).stdout)
@@ -91,7 +95,7 @@ def speak(a):
             for (n, r), w in zip(left, mouth.say([r["say"] for _, r in left], 1000 + base + i)):
                 w = trim(w); h = ear.hear(w); pace = len(norm(r["say"])) / (len(w) / SR); q = max(like(h, r["say"]), like(h, r["text"])) - (.3 if not 2.5 < pace < 11 else 0)
                 if n not in best or q > best[n][0]: best[n] = (q, w, h)
-            left = [x for x in left if best[x[0]][0] <= .85]
+            left = [x for x in left if best[x[0]][0] < .9]
             if not left: break
         for n, r in g: q, w, h = best[n]; sf.write(C / f"{r['key']}.wav", w, SR); K[r["key"]] = dict(take=base + 3, score=round(q, 2), heard=h); made += 1
         (C / "기록.json").write_text(json.dumps(K, ensure_ascii=False, indent=0)); e = (time.time() - t0) / 60; print(f"{made}/{len(todo)} 문장 완성, {e:.0f}분 지남, {e / made * (len(todo) - made):.0f}분쯤 남음", flush=True)
@@ -103,8 +107,8 @@ def speak(a):
         if r["at"] is not None and a.video:
             if t > r["at"] + .5: late.append(f"{r['at'] // 60}:{r['at'] % 60:02d} 구간이 {t - r['at']:.0f}초 늦게 시작합니다.")
             t = max(t, r["at"])
-        elif r["at"] is not None and n > 1: t += .8
-        r["start"], r["end"] = t, t + len(w) / SR; Y.append(w); t = r["end"] + r["gap"]
+        elif r["at"] is not None and n > 1: t += .8 / a.speed
+        r["start"], r["end"] = t, t + len(w) / SR; Y.append(w); t = r["end"] + r["gap"] / a.speed
     y = np.zeros(int((t + .5) * SR), np.float32)
     for r, w in zip(R, Y): i = int(r["start"] * SR); y[i:i + len(w)] += w
     raw = out / ".전체.wav"; sf.write(raw, y, SR); ff("-i", raw, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", 48000, "-b:a", "192k", out / "해설.mp3"); raw.unlink()
