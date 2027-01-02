@@ -3,7 +3,7 @@
 
 사용법: <setup.sh가 알려 준 python> voice.py <영상 폴더> [--speech-only] [--no-music]
 대본: <영상 폴더>/src/voice.json
-  voice 목소리(F1~F5, M1~M5) / pace 말 빠르기(1.25 권장, 1.4 이하) / lines 말할 문장(자막 순서와 개수가 같아야 함)
+  voice 목소리(F1~F5, M1~M5) / pace 말 빠르기(1.5 기준, 그 이상은 받아쓰기 일치를 보고 정함) / lines 말할 문장(자막 순서와 개수가 같아야 함)
   sfx   효과음 [[원래 영상의 시각, 종류], ...] (content.js에 효과음 목록이 없는 영상만)
 """
 import argparse, difflib, json, os, re, shutil, subprocess, sys, tempfile, wave
@@ -12,7 +12,7 @@ os.environ.setdefault('HF_HUB_DISABLE_XET', '1')  # 허용된 huggingface.co의 
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 48000; FPS = 30
-GAP, SCENE_GAP, TAIL = .12, .22, .7    # 문장 사이, 장면 사이, 마지막 여운(초)
+GAP, SCENE_GAP, TAIL = .1, .18, .6    # 문장 사이, 장면 사이, 마지막 여운(초)
 # 음성 모델의 사용 조건: 기계가 만든 음성임을 분명히 밝혀야 합니다. 화면 표시를 아래처럼 바꿉니다.
 NOTES = [('AI로 만든 그림', '그림·음성 AI 제작'), ('화면의 그림은 AI로 만들었습니다.', '그림과 음성은 AI로 만들었습니다.')]
 
@@ -47,7 +47,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('project'); ap.add_argument('--speech-only', action='store_true'); ap.add_argument('--no-music', action='store_true')
     a = ap.parse_args(); project = os.path.abspath(a.project); src = os.path.join(project, 'src'); C = content(src)
     conf = os.path.join(src, 'voice.json'); V = json.load(open(conf, encoding='utf-8')) if os.path.exists(conf) else {}
-    caps = C['caps']; lines = V.get('lines') or [c['text'] for c in caps]; pace = V.get('pace', 1.25)
+    caps = C['caps']; lines = V.get('lines') or [c['text'] for c in caps]; pace = V.get('pace', 1.5)
     if len(lines) != len(caps):
         sys.exit(f'voice.json의 문장은 {len(lines)}개인데 자막은 {len(caps)}개입니다.')
 
@@ -74,7 +74,7 @@ def main():
     for i, (x, _) in enumerate(clips):
         cut = any(abs(k - ends[i]) < .4 for k in C['cuts']); last = i == len(clips) - 1
         if i: old.append(starts[i]); new.append(t)
-        t += max(len(x) / sr + (TAIL if last else SCENE_GAP if cut else GAP), (ends[i] - starts[i]) / 2.4)   # 화면이 2.4배보다 빨라지지 않게
+        t += max(len(x) / sr + (TAIL if last else SCENE_GAP if cut else GAP), (ends[i] - starts[i]) / 2.9)   # 화면이 2.9배보다 빨라지지 않게
     old.append(C['d']); new.append(t); total = round(t * FPS) / FPS; at = [.05] + new[1:-1]
     voice = np.zeros(int(SR * total) + SR)
     for (x, _), s in zip(clips, at):
