@@ -87,7 +87,7 @@ const D={
   a3a(l,c){ const g=770,x=170; let s=land()+bld(x,g,480,2,180,{cols:3})+num(x+240,330,44,'가',INK);
     [['연면적','300㎡','500㎡ 미만',c[1]+.2],['높이','9m','12m 미만',c[1]+2.4],['층수','2개 층','3개 층 이하',c[2]+.2]].forEach(([a,b,d,at],i)=>{ const y=206+i*142; s+=rect(800,y,1040,124,'#fff','rx="20"')+T(846,y+80,48,a,{w:700,f:GRAY})+T(1040,y+82,58,b,{w:800})+T(1290,y+80,46,d,{w:700}); const k=out((l-at)/.25); s+=k>0?`<g opacity="${n(k*10)/10}">${tick(1766,y+62,38)}</g>`:`<circle cx="1766" cy="${y+62}" r="35" fill="none" stroke="${LINE}" stroke-width="5"/>`; });
     s+=inn(out((l-c[2]-1.3)/.3),pill(1320,696,420,104,'신고 대상',NAVY)); return s+T(1120,828,34,'주변 시설이 없는 조건입니다.',{w:600,a:'middle'}); },
-  a3b(l,c){ const d=io((l-c[1])/.9), g=mix(770,646,d), x=330, fh=126; let s=rect(0,g,1920,860-g,EARTH)+base(x,g,310,fh)+bld(x,g,310,3,fh,{cols:2})+num(x-212,g-3*fh+48,44,'나',INK);
+  a3b(l,c){ const d=io((l-c[1])/.9), g=mix(770,646,d), x=330, fh=126; let s=rect(0,g,1920,860-g,EARTH)+(d>0?`<clipPath id="under"><path d="M0 0H1920V784H0z"/></clipPath><g clip-path="url(#under)">${base(x,g,310,fh)}</g>`:'')+bld(x,g,310,3,fh,{cols:2})+num(x-212,g-3*fh+48,44,'나',INK);
     ['지상 3층','지상 2층','지상 1층','지하 1층'].forEach((t,i)=>{ const at=[c[2]+.2,c[2]+.8,c[2]+1.4,c[2]+2.2][i],y=g-3*fh+i*fh+fh/2; s+=inn(out((l-at)/.25),num(x-64,y,42,i+1,i===3?AMBER:NAVY)+T(x+346,y+16,44,t,{w:700}),0); });
     const k=out((l-c[2]-2.2)/.3); s+=rect(1010,216,830,300,'#fff','rx="24"')+T(1060,290,44,'신고 대상이 되려면',{f:GRAY,w:700})+T(1060,366,58,'지하층 포함 3개 층 이하',{w:800})+(k>0?inn(k,T(1060,466,58,'이 건물은 <tspan fill="'+AMBER+'" font-weight="900">4개 층</tspan>',{w:800}),10):'');
     s+=inn(k,pill(1425,600,420,104,'허가 대상',AMBER)); return s; },

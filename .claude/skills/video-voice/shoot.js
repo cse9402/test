@@ -8,7 +8,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   const name = f => path.join(out, String(f).padStart(5, '0') + '.jpg'); let last = null, from = null;
   for (let f = +a; f < +b; f++) {
     const now = await pg.evaluate(t => { render(t); return document.body.className + document.body.innerHTML; }, times.t[f]);
-    if (now === last) fs.copyFileSync(name(from), name(f)); else { await pg.screenshot({ path: name(f), type: 'jpeg', quality: 95 }); from = f; last = now; }
+    if (now === last) fs.linkSync(name(from), name(f)); else { await pg.screenshot({ path: name(f), type: 'jpeg', quality: 95 }); from = f; last = now; }
   }
   await br.close(); if (bad) { console.error('화면 오류: ' + bad); process.exit(1); }
 })();
