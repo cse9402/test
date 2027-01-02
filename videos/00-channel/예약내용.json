@@ -1,0 +1,68 @@
+{
+ "채널": "영차냥이의 공공에이엑스",
+ "주의": "Metricool에 연결된 채널이 위 이름인지 확인한 뒤에만 예약합니다. 공개 상태는 비공개입니다.",
+ "예약": [
+  {
+   "autoPublish": true,
+   "draft": false,
+   "text": "AI는 어려운 문장을 쉬운 말로 바꾸는 데 도움이 됩니다.\n다만 날짜, 금액, 연락처는 보내기 전에 담당자가 원문과 대조해야 합니다.\n\n영상 속 안내문과 날짜 오류는 이해를 돕기 위한 가상 예시입니다.\n이 영상의 그림과 음성은 AI를 활용해 제작했습니다.\n개인이 운영하는 채널이며 공공기관의 공식 안내가 아닙니다.\n\n#AI활용 #공공업무 #쉬운말",
+   "media": [
+    "https://raw.githubusercontent.com/cse9402/test/claude/magical-turing-o1twwx/videos/02-notice-40s/out/video-voice.mp4"
+   ],
+   "videoThumbnailUrl": "https://raw.githubusercontent.com/cse9402/test/claude/magical-turing-o1twwx/videos/02-notice-40s/out/thumbnail.png",
+   "providers": [
+    {
+     "network": "youtube"
+    }
+   ],
+   "publicationDate": {
+    "dateTime": "연결 확인 후 정함",
+    "timezone": "Asia/Seoul"
+   },
+   "youtubeData": {
+    "title": "AI가 쓴 안내문, 그대로 보내도 될까요?",
+    "type": "short",
+    "privacy": "private",
+    "tags": [
+     "AI활용",
+     "공공업무",
+     "쉬운말"
+    ],
+    "category": "EDUCATION",
+    "madeForKids": false,
+    "isAiGeneratedContent": true
+   }
+  },
+  {
+   "autoPublish": true,
+   "draft": false,
+   "text": "간판은 크기, 위치, 종류에 따라 허가 또는 신고 대상인지가 달라집니다.\n설치 계약 전에 간판을 달 자리의 사진과 가로·세로 크기를 준비해 관할 시·군·구에 확인하시기 바랍니다.\n\n근거: 옥외광고물법 제3조(2026. 2. 15. 시행), 같은 법 시행령 제4조, 제5조(2026. 1. 27. 시행)\n달 수 있는 간판 수와 설치 방법은 시·도 조례와 구역별 고시에 따라 다를 수 있습니다.\n이 영상의 그림과 음성은 AI를 활용해 제작했습니다.\n개인이 운영하는 채널이며 공공기관의 공식 안내가 아닙니다.\n\n#간판 #옥외광고물 #생활민원",
+   "media": [
+    "https://raw.githubusercontent.com/cse9402/test/claude/magical-turing-o1twwx/videos/01-signboard-30s/out/video-voice.mp4"
+   ],
+   "videoThumbnailUrl": "https://raw.githubusercontent.com/cse9402/test/claude/magical-turing-o1twwx/videos/01-signboard-30s/out/thumbnail.png",
+   "providers": [
+    {
+     "network": "youtube"
+    }
+   ],
+   "publicationDate": {
+    "dateTime": "연결 확인 후 정함",
+    "timezone": "Asia/Seoul"
+   },
+   "youtubeData": {
+    "title": "간판 달기 전, 이 세 가지부터 확인하십시오",
+    "type": "short",
+    "privacy": "private",
+    "tags": [
+     "간판",
+     "옥외광고물",
+     "생활민원"
+    ],
+    "category": "EDUCATION",
+    "madeForKids": false,
+    "isAiGeneratedContent": true
+   }
+  }
+ ]
+}
